@@ -30,7 +30,9 @@
 #define EM_MAIN    Em13b
 #endif
 
+#if !defined(PLATFORM_PS2) // PS2 port: GCC 15 rejects old-style redeclarations of prototyped functions
 extern ENEMY_WORK* Set_enemy_work();    // allocates a free enemy work slot
+#endif
 extern VOID Kill_enemy_work();          // releases an enemy work slot back to the pool
 
 /*

@@ -42,7 +42,9 @@ extern ULONG Joint_move2();      // advances the enemy through its joint-motion 
 #define EM28_PARTS_BE_AXIS_SCALE   0x2000  // Jh_sort render: scale this part by its own Size_x/y/z without its rotation (axis-aligned); used for the arm-regrow burst and the death/explosion size reset
 #define EM28_PARTS_BE_SPIT_GROW    0x4000  // Em28_mv08/Em28_ude: part is inflating/regrowing from near-zero size; cleared once that part's growth timer passes its threshold (no generic engine reader of this bit was found in this file)
 
+#if !defined(PLATFORM_PS2) // PS2 port: GCC 15 rejects old-style redeclarations of prototyped functions
 extern ENEMY_WORK* Set_enemy_work();
+#endif
 
 /*
     runs the overlay's per-frame enemy update: movement, attacks, neck
@@ -248,6 +250,9 @@ static VOID Em28_dm02(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq);
 static VOID Em28_Die(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq);
 
 // Em28_die00 has no prototype: Em28_Die calls it through an implicit declaration
+#if defined(PLATFORM_PS2) // PS2 port: GCC 15 rejects a static definition after an implicit declaration
+static VOID Em28_die00(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq);
+#endif
 
 /*
     dispatches to the scenario handler for Routine_1

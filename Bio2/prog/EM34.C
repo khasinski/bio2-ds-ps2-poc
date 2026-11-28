@@ -18,9 +18,14 @@
 // ---- objects defined in other translation units ----
 extern GLOBAL G;
 extern MATRIX GsIDMATRIX;
+#if defined(PLATFORM_PS2)
+#include "PL_WEP.H" // PS2 port: complete ATTACK_WEAPON_EM for the array declarations
+#endif
 extern ATTACK_WEAPON_EM Em34_damage_tbl0[19];    // PL_WEP.H: ATTACK_WEAPON_EM[19]
 extern ATTACK_WEAPON_EM Em34_damage_tbl1[19];    // PL_WEP.H: ATTACK_WEAPON_EM[19]
+#if !defined(PLATFORM_PS2) // PS2 port: PL_WEP.H (included above) declares it with its real type
 extern UCHAR* pEnemy_damage_tbl[];    // PL_WEP.C: ATTACK_WEAPON_EM *[48]
+#endif
 
 // ---- functions of this translation unit referenced by its tables ----
 

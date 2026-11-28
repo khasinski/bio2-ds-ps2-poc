@@ -408,7 +408,7 @@ static ULONG* pStack_bak;
 VOID SetSpadStack(VOID)
 {
     G.System_flg |= SYS_SPAD_STACK;
-#if defined(__mips__) || defined(__psx__) || defined(__R3000__)
+#if (defined(__mips__) || defined(__psx__) || defined(__R3000__)) && !defined(PLATFORM_PS2)
     __asm__ volatile ("move $8, %0\n\tsw $29, 0($8)" : : "r"(&pStack_bak) : "$8", "memory");
     __asm__ volatile ("move $29, %0" : : "r"(0x1F8003FC));
 #endif
@@ -417,7 +417,7 @@ VOID SetSpadStack(VOID)
 VOID ResetSpadStack(VOID)
 {
     G.System_flg &= ~SYS_SPAD_STACK;
-#if defined(__mips__) || defined(__psx__) || defined(__R3000__)
+#if (defined(__mips__) || defined(__psx__) || defined(__R3000__)) && !defined(PLATFORM_PS2)
     __asm__ volatile ("move $29, %0" : : "r"(pStack_bak));
 #endif
 }
@@ -425,7 +425,7 @@ VOID ResetSpadStack(VOID)
 VOID SetSpadStack2(VOID)
 {
     G.System_flg &= ~SYS_SPAD_STACK;
-#if defined(__mips__) || defined(__psx__) || defined(__R3000__)
+#if (defined(__mips__) || defined(__psx__) || defined(__R3000__)) && !defined(PLATFORM_PS2)
     __asm__ volatile ("move $8, %0\n\tsw $29, 0($8)" : : "r"(&G.Sp_bak) : "$8", "memory");
     __asm__ volatile ("move $8, %0\n\tlw $29, 0($8)" : : "r"(&pStack_bak) : "$8");
 #endif
@@ -434,7 +434,7 @@ VOID SetSpadStack2(VOID)
 VOID ResetSpadStack2(VOID)
 {
     G.System_flg |= SYS_SPAD_STACK;
-#if defined(__mips__) || defined(__psx__) || defined(__R3000__)
+#if (defined(__mips__) || defined(__psx__) || defined(__R3000__)) && !defined(PLATFORM_PS2)
     __asm__ volatile ("move $8, %0\n\tlw $29, 0($8)" : : "r"(&G.Sp_bak) : "$8");
 #endif
 }

@@ -30,6 +30,9 @@
 // PSX break instruction
 #if defined(_MSC_VER)
 #define trap(code) ((VOID)0)
+#elif defined(PLATFORM_PS2)
+// PS2 port: the PS1 break codes are debugger traps; logged by the mock layer instead
+#define trap(code) psx_trap(code)
 #else
 #define trap(code) __asm__ volatile ("break %0" : : "i"(code))
 #endif // _MSC_VER

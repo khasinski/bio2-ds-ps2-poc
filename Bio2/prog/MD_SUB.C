@@ -33,9 +33,16 @@
 #endif
 
 // GTE commands issued as the real cop2 words with no nop padding (INLINE_C.H adds two nops before the command word)
+#if defined(PLATFORM_PS2)
+// PS2 port: the EE has no GTE (its COP2 is VU0), so the commands go to the software GTE mock
+#define Gte_rtv0tr_cop2() ps2_geom_rtv0tr()
+#define Gte_avsz3_cop2()  ps2_geom_avsz3()
+#define Gte_avsz4_cop2()  ps2_geom_avsz4()
+#else
 #define Gte_rtv0tr_cop2() __asm__ volatile ("cop2 0x0480012")
 #define Gte_avsz3_cop2()  __asm__ volatile ("cop2 0x158002D")
 #define Gte_avsz4_cop2()  __asm__ volatile ("cop2 0x168002E")
+#endif
 
 SHORT Bomb_tbl[2][30] =
 {

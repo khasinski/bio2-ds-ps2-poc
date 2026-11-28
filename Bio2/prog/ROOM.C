@@ -243,6 +243,9 @@ VOID Set_room(VOID)
     register ENEMY_WORK** ppEm;     // walks the enemy pointer table while resetting slots
     register UCHAR old_pl_id;       // player id before the change, selects whether life is restored
 
+#if defined(PLATFORM_PS2)
+    printf("[room] Set_room stage %d room %02X\n", pG->SaveData.Stage_no, pG->SaveData.Room_no);
+#endif
     pEm = (ENEMY_WORK*)&pG->Player;
     pG->Rbj_set_flg = 0;
     pG->Player.pOn_om = (OBJ_MODEL_WORK*)0;
@@ -487,6 +490,16 @@ VOID Replace_rdt(VOID)
     Snd_sys_pset();
 }
 
+// G.pEnemy[Id + 0x12] is Em_move_tbl[Id - 0x10] (pEnemy[34] is followed by Em_move_tbl in GLOBAL).
+// PS2 port: its entries are PS1 enemy-overlay bank addresses, resolved by psx_em_resolve
+// (ps2/src/mock/em_ovl.c); calling them directly runs the PS1 R3000 code in the bank.
+#if defined(PLATFORM_PS2)
+#define EM_CALL_INIT(pEm) do { EM_ROUTINE f_ = (EM_ROUTINE)psx_em_resolve(G.pEnemy[(pEm)->Id + 0x12]); \
+                               psx_check_fn((VOID*)f_, "enemy init Id", (pEm)->Id); if (f_) f_(pEm); } while (0)
+#else
+#define EM_CALL_INIT(pEm) ((EM_ROUTINE)G.pEnemy[(pEm)->Id + 0x12])(pEm)
+#endif
+
 VOID Em_init_move(VOID)
 {
     BOOL Stop_save;              // set when the stop-flag bit was cleared here and must be restored
@@ -522,14 +535,14 @@ VOID Em_init_move(VOID)
                 pEm->Type = Type_save & 0x7FFF;
                 Type_hi = Type_save & 0x8000;
                 Timer0_save = pEm->Timer0;
-                ((EM_ROUTINE)G.pEnemy[pEm->Id + 0x12])(pEm);
+                EM_CALL_INIT(pEm);
                 if ((INT)Timer0_save != 0)
                 {
                     Routine = (((INT)Timer0_save & 0xFF00U) - 0x100) | 4;
                     *(UINT*)&pEm->Routine_0 = Routine; // Routine_0 to Routine_3 are the four bytes of Routine
                     pEm->Move_no = (UCHAR)Timer0_save;
                     pEm->Sce_flg = pEm->Timer1;
-                    ((EM_ROUTINE)G.pEnemy[pEm->Id + 0x12])(pEm);
+                    EM_CALL_INIT(pEm);
                 }
                 pEm->Type |= Type_hi;
             }

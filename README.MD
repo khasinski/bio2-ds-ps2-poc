@@ -4,6 +4,10 @@
   </h1>
 </div>
 
+## PlayStation 2 proof of concept
+
+This fork adds a native PS2 build. For changes, build instructions and tested gameplay, see the [PS2 port notes](ps2-port.md).
+
 ## About
 - Almost all symbols were manually extracted from a [prerelease beta disc](https://tcrf.net/Proto:Resident_Evil_2_(PlayStation)/October_31,_1997_Prototype), dated October 31, 1997 (file: *MAIN.SYM*). The retail versions include some new functions and overlays, so some minor creative liberties had to be taken, but *only* for functions/structs/etc that did not have a symbol match to the beta build. During the reverse engineering process, the original developer's naming conventions were always strictly followed when forced to innovate. All symbols were manually mapped into IDA Pro around the year 2010, then eventually into Ghidra when that became available
 - Every Resident Evil (aka BioHazard) game that initially launched on the Sony PlayStation (1994), excluding Gun Survivor, is an iteration of the same engine. The symbol file has been used as a base for mapping many other games over the years (RE1, 1.5, 2 and 3) across multiple platforms (PS1, GC, DC, PC, etc) and spawned many personal projects focused on RE modification. Some symbols were even retrieved from the retail DreamCast version of BioHazard 3 Last Escape, where uncompiled room scripts can be found. Everything was done with love, gradually over the course of many years when I found the free time and interest to do so. Some source files that I created for [other](https://github.com/MeganGrass/bioclone-remake) [projects](https://github.com/MeganGrass/Resident-Evil-2-Starter-Kit) and [other platforms](https://github.com/MeganGrass/RE2-Mod-SDK-Ext) are used in this repo

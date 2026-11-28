@@ -1804,12 +1804,21 @@ VOID Snd_se_stad(ULONG bits, VECTOR* pVec)
     register ULONG ofs_a;    // scratch: the active flag, then the tone attribute offset
     register SND_SEL_REC* pRec;    // request record being filled
 
+#if defined(PLATFORM_PS2)
+    // PS2 port: 2D sounds pass no position (NULL); the PS1 reads low RAM, the EE faults
+    static VECTOR Ps2_no_pos;
+    if (pVec == NULL) pVec = &Ps2_no_pos;
+#endif
     bank = bits >> 24;
     if (((SCHAR*)Vab_id)[bank] == -1) return;
     vab_type = ((SCHAR*)Vab_id)[bank];
     SENo_b = (bits >> 16) & 0xFF;
     flg3d = bits & 0xFF;
     pEdt_ent = pEdt_adr[bank];
+#if defined(PLATFORM_PS2)
+    // PS2 port: a bank that is not loaded has no EDT; the PS1 reads harmless low RAM, the EE faults
+    if (pEdt_ent == NULL) return;
+#endif
     pEdt_ent += SENo_b;
     if (*(LONG*)pEdt_ent == -1) return;
     if (pEdt_ent->id_check & 0x80)
@@ -1817,6 +1826,9 @@ VOID Snd_se_stad(ULONG bits, VECTOR* pVec)
         vab_type = pEdt_ent->id_check & 0x7F;
     }
     pVh = (UCHAR*)pVh_tbl[bank];
+#if defined(PLATFORM_PS2)
+    if (pVh == NULL) return;    // PS2 port: bank without a VAB header (see above)
+#endif
     vch = pEdt_ent->monopoly & 0x1F;
     Tno = pEdt_ent->tone_pri >> 4;
     extra_cnt = pEdt_ent->monopoly >> 5;

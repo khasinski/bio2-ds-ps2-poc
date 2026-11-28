@@ -8,6 +8,9 @@
  *  D:\Bio2\prog\EM3A.C
  */
 #include "EM3A.H"
+#if defined(PLATFORM_PS2) // PS2 port: GCC 15 rejects a static definition after an implicit declaration
+static ENEMY_WORK* Get_target_pl(ENEMY_WORK* pEm);
+#endif
 // Em3a work variables kept in the enemy's generic Free[] area
 #define EF  ((EM3A_FREE*)ENEMY_FREE(pEm))
 

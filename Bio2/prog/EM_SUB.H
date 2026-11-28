@@ -1111,6 +1111,19 @@ struct tagTEX_MOVE_SEQ
 
 // Externs
 
+#if defined(PLATFORM_PS2)
+// PS2 port: GCC 15 rejects arrays of incomplete element type; JH_TBL is defined in SPL.H,
+// which itself includes this header, so the definition is repeated here (guarded in SPL.H)
+#ifndef JH_TBL_DEFINED
+#define JH_TBL_DEFINED
+struct JH_TBL
+{
+    USHORT Point;
+    USHORT Per;
+};
+#endif
+#endif
+
 extern JH_HEAD Pl_jh_head;          // player jelly-hair head, used by Pl_jh_init / Pl_jh_move
 extern JH_TBL Aida_jh0_tbl[73]; // Aida jelly-hair vertex table, group 0
 extern JH_HEAD Aida_jh0_head;       // Aida jelly-hair head, group 0

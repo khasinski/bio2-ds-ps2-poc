@@ -1703,7 +1703,11 @@ static VOID Em25_Set_child(ENEMY_WORK* pEm, USHORT type, UCHAR cnt)
         }
         pWk->nOba = 1;
         pWk->Atd[0] = Em25_hit_tbl[3];
+#if defined(PLATFORM_PS2)
+        { CODE_PTR f = (CODE_PTR)psx_em_resolve(G.Em_move_tbl[pWk->Id - 0x10]); if (f) f(pWk); } // run the new child once, immediately
+#else
         ((CODE_PTR)G.Em_move_tbl[pWk->Id - 0x10])(pWk); // run the new child once, immediately
+#endif
     }
 }
 

@@ -92,12 +92,23 @@ VOID Init_scheduler(VOID)
     register LONG i;    // task slot index
     register ULONG* pToT;    // kernel Table of Tables at 0x100
 
+#if defined(PLATFORM_PS2)
+    // PS2 port: there is no PS1 BIOS table of tables; the TCBs are only written here, so a
+    // static stand-in array keeps the code path unchanged (threads: ps2/src/mock/libapi.c)
+    static struct TCB Ps2_tcb[4];
+    (VOID)pToT;
+#else
     pToT = (ULONG*)KERNEL_TOT_ADDR;
+#endif
     for (i = 0; i < 3; i++)
     {
         Monitor.Task[i].Tcb_status = 0;
         // TCB array base is the head word of table entry 2 (0x110); the array is indexed by i + 1
+#if defined(PLATFORM_PS2)
+        Monitor.Task[i].pTcb = &Ps2_tcb[i + 1];
+#else
         Monitor.Task[i].pTcb = &((struct TCB*)pToT[KERNEL_TCB_BASE_IDX])[i + 1];
+#endif
         Monitor.Task[i].pTcb->reg[TCB_SR_REG_IDX] = TCB_SR_INIT;    // SR: IEc|IM2
         Monitor.Task[i].Tcb_exec.gp = GetGp();
     }
@@ -168,7 +179,7 @@ VOID Task_sleep(ULONG Sleep_counter)
     pCt->Tcb_sleep_ctr = (SHORT)Sleep_counter;
     pCt->Tcb_status = 1;
     // pPc = caller's $ra; the address of pPc is copied to $8, then $ra is stored through $8
-#if defined(__mips__) || defined(__psx__) || defined(__R3000__)
+#if (defined(__mips__) || defined(__psx__) || defined(__R3000__)) && !defined(PLATFORM_PS2)
     __asm__ volatile ("addu $8,%0,$0\n\tsw $31,0($8)" : : "r"(&pPc) : "$8", "memory");
 #else
     STORE_RA(pPc);

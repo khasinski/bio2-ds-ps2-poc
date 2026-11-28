@@ -36,11 +36,16 @@ struct TEX_MOVE_DATA
     UCHAR Sa_v;         // destination y offset
 };
 
+#if defined(PLATFORM_PS2) && defined(JH_TBL_DEFINED)
+// PS2 port: already defined by EM_SUB.H
+#else
+#define JH_TBL_DEFINED
 struct JH_TBL
 {
     USHORT Point;   // vertex index into the part's vertex table
     USHORT Per;     // blend weight toward part1 (0x1000 scale; 0 = part0, 0x1000 = part1)
 };
+#endif
 
 struct JH_HEAD
 {

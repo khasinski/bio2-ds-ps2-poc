@@ -55,9 +55,11 @@ extern UCHAR Rnd(VOID);     // returns a pseudo-random byte
 extern ULONG Joint_move();  // old-style declaration, no parameter list
 extern ULONG Jh_set();      // old-style declaration, no parameter list
 extern VOID Add_speedXZ();  // old-style declaration, no parameter list
+#if !defined(PLATFORM_PS2) // PS2 port: GCC 15 rejects old-style redeclarations of prototyped functions
 extern VOID Goto01();       // old-style declaration, no parameter list
 extern VOID Goto00();       // old-style declaration, no parameter list
 extern LONG Goto00_ck();    // old-style declaration, no parameter list
+#endif
 
 // per-frame think entry point: runs the root/guide checks, decrements the
 // timers kept in the overlay Free[] area, dispatches to the current

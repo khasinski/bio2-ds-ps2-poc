@@ -48,7 +48,7 @@ struct tagLOADTASK
     other builds use the compiler's return-address intrinsic, which is only
     valid when inlined into Task_sleep
  */
-#if defined(__mips__) || defined(__psx__) || defined(__R3000__)
+#if (defined(__mips__) || defined(__psx__) || defined(__R3000__)) && !defined(PLATFORM_PS2)
 #define STORE_RA(dst) __asm__ volatile ("sw $31, 0(%0)" : : "r"(&(dst)) : "memory")
 #elif defined(_MSC_VER)
 VOID* _ReturnAddress(VOID);    // MSVC intrinsic, declared here so IntelliSense does not need the VC headers (host build only)

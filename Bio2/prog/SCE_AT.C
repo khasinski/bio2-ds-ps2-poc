@@ -363,7 +363,9 @@ ULONG Sce_Message(VOID* pAot)
 {
     // no prototype in scope for Mess_set here: pDat[1] + 0x300 is passed as a full word,
     // without the USHORT narrowing a real prototype would add.
+#if !defined(PLATFORM_PS2) // PS2 port: GCC 15 rejects old-style redeclarations of prototyped functions
     LONG Mess_set();
+#endif
     USHORT* pDat;   // message AOT data passed to Mess_set (3 USHORT words)
 
     pDat = (USHORT*)pAot;

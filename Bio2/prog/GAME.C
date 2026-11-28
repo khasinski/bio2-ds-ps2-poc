@@ -371,7 +371,17 @@ VOID Game_loop(VOID)
                     x = pEm->Pos_x - pPl->Pos_x;
                     z = pEm->Pos_z - pPl->Pos_z;
                     pEm->L_pl = SquareRoot0(x * x + z * z);
+#if defined(PLATFORM_PS2)
+                    // PS2 port: the table holds PS1 overlay-bank addresses; ps2/src/mock/em_ovl.c
+                    // turns them into the loaded overlay's function
+                    {
+                        CODE_PTR f = (CODE_PTR)psx_em_resolve(pG->Em_move_tbl[pEm->Id - 0x10]);
+                        psx_check_fn((VOID*)f, "enemy Id", pEm->Id);
+                        if (f) f(pEm);
+                    }
+#else
                     ((CODE_PTR)pG->Em_move_tbl[pEm->Id - 0x10])(pEm);
+#endif
                 }
             }
             pG->pEm = pEm = (ENEMY_WORK*)&pG->Player;

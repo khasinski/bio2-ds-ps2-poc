@@ -19,8 +19,14 @@
 #include "TITLE.H"
 
 // GTE commands issued as the real cop2 words with no nop padding (the INLINE_C.H _b macros leave a placeholder word)
+#if defined(PLATFORM_PS2)
+// PS2 port: the EE has no GTE (its COP2 is VU0), so the commands go to the software GTE mock
+#define Gte_gpf12_cop2() ps2_geom_gpf12()
+#define Gte_gpl12_cop2() ps2_geom_gpl12()
+#else
 #define Gte_gpf12_cop2() __asm__ volatile ("cop2 0x198003D")
 #define Gte_gpl12_cop2() __asm__ volatile ("cop2 0x1A8003E")
+#endif
 
 /*
     one 6-byte frame vector record (SHORT vx, vy, vz; SVECTOR field names)

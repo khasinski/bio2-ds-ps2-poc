@@ -16,8 +16,14 @@
 #include "def/TYPES.H"
 
 // GTE commands issued as the real cop2 words with no nop padding (INLINE_C.H gte_rtps/gte_rtpt add two nops)
+#if defined(PLATFORM_PS2)
+// PS2 port: the EE has no GTE (its COP2 is VU0), so the commands go to the software GTE mock
+#define Gte_rtps_cop2() ps2_geom_rtps()
+#define Gte_rtpt_cop2() ps2_geom_rtpt()
+#else
 #define Gte_rtps_cop2() __asm__ volatile ("cop2 0x0180001")
 #define Gte_rtpt_cop2() __asm__ volatile ("cop2 0x0280030")
+#endif
 
 struct tagTMD_MEM
 {

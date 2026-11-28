@@ -1094,6 +1094,9 @@ VOID Sce_scheduler_main(VOID)
         }
         while (1)
         {
+#if defined(PLATFORM_PS2)
+            psx_check_fn((VOID*)((SCE_JMP_FUNC*)ScratchPad)[*pSce->Data], "SCE opcode", *pSce->Data);
+#endif
             D0 = ((SCE_JMP_FUNC*)ScratchPad)[*pSce->Data](pSce);
             if (D0 == 1)
             {

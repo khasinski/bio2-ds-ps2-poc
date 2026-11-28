@@ -120,6 +120,9 @@
 #define gte_stsz(...) ((VOID)0)
 #undef gte_stszotz
 #define gte_stszotz(...) ((VOID)0)
+#elif defined(PLATFORM_PS2)
+// PS2 port: no mtc2 to a GTE on the EE; IR0 goes into the software GTE register file
+#define gte_ldIR0(r0) psxgte_ldIR0((long)(r0))
 #else
 /*
     The SDK (PSYQ.H -> LIBGTE.H, INLINE_C.H, GTEMAC.H) provides every gte_

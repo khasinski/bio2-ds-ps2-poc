@@ -25,6 +25,11 @@
 #include "CD.H"
 #include "PAD.H"
 #include "MOVIE.H"
+#ifdef PLATFORM_PS2
+#include "ps2_bridge.h"
+void psx_gpu_present(void);
+void psx_pad_update(void);
+#endif
 #include "MAIN.H"
 #include "SCE1.H"
 #include "STATUS.H"
@@ -292,9 +297,17 @@ static VOID Movie_main(VOID)
     RECT Rect; // VRAM area cleared before the next frame is decoded into it
 
     DrawSync(0);
+#if !defined(PLATFORM_PS2)
     VSync(2);
+#endif
     PutDrawEnv(&Main.Db[G.Cbuf_id].Draw);
     PutDispEnv(&Main.Db[G.Cbuf_id].Disp);
+#if defined(PLATFORM_PS2)
+    /* StGetNext paces the movie from sector timestamps. */
+    psx_gpu_present();
+    psx_pad_update();
+    ps2_audio_pump();
+#endif
 
     if (pWork->Frame < 2)
     {
@@ -601,6 +614,9 @@ ULONG Play_movie(VOID)
 
 VOID Close_movie(VOID)
 {
+#if defined(PLATFORM_PS2)
+    ps2_movie_surface_reset();
+#endif
     Movie_xa_stop();
     DecDCToutCallback(NULL);
     DsDataCallback(NULL);
@@ -626,6 +642,13 @@ static VOID RuntoImage(VOID)
     }
     pDisp->Count = 0;
     pDisp->Rect.y += pDisp->Pos_y;
+#if defined(PLATFORM_PS2)
+    if (ps2_movie_frame((ULONG*)pWork->Rl_buff[pWork->Cbuf_id], pDisp->Pos_x, pDisp->Rect.y,
+                        pDisp->Loop * 16, pDisp->Rect.h, G.Movie_Isrgb24)) {
+        pWork->Movie_sync = 1;
+        return;
+    }
+#endif
     DecDCTin((ULONG*)pWork->Rl_buff[pWork->Cbuf_id], G.Movie_Isrgb24);
     DecDCTout((ULONG*)pWork->pImage_buff, pDisp->Size);
     DecDCTinSync(0);

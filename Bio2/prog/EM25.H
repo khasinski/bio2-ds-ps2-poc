@@ -32,7 +32,9 @@ extern VOID Pad_vib_set0();  // resident Dual Shock vibration helper, called unp
 extern VOID Pad_vib_set1();  // resident Dual Shock vibration helper, called unprototyped
 extern VOID Kage_work_set(ULONG* pK, ULONG Off, ULONG Half, ULONG Color, VECTOR* pPos);  // called unprototyped
 extern VOID Sca_ck_em(ENEMY_WORK* pEm, ULONG Sc_id);
+#if !defined(PLATFORM_PS2) // PS2 port: GCC 15 rejects old-style redeclarations of prototyped functions
 extern ENEMY_WORK* Set_enemy_work();
+#endif
 extern VOID Goto00(ENEMY_WORK* pEm, LONG Vec_x, LONG Vec_z, SHORT Add_dir);  // called unprototyped
 extern VOID Em_seq_sound(ENEMY_WORK* pEm);  // called unprototyped
 extern LONG Water_ck(LONG Pos_x, LONG Pos_z);  // called unprototyped
