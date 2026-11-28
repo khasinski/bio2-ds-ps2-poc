@@ -151,7 +151,7 @@ ULONG Mapping_tmd(ULONG Mode, ULONG* pTmd_adr, ULONG Ctp, ULONG Ccl)
     if (Mode == 0)
     {
         // relocate the primitive data into the Prim_work_buf scratch area (top at 0x8018FFF0)
-        pPrim = (ULONG*)(0x8018FFF0 - Psize);
+        pPrim = (ULONG*)(PSX_ADDR(0x8018FFF0) - Psize);
         memcpy16(pPrim, pPrim2, Psize);
 
         for (i = 0; i < nObj; i++)

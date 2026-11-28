@@ -411,7 +411,7 @@ VOID St_disp_file2(VOID)
     register STATUS* pSt;               // local alias for the global St state
     register ULONG page_max;            // last page number of the selected file
 
-    sp = (SPRT*)0x8019C100; // St_pool_c100: file-select header sprites
+    sp = (SPRT*)PSX_ADDR(0x8019C100); // St_pool_c100: file-select header sprites
     pOt = &G.Ot0[G.Cbuf_id][5];
     pSt = &St;
 

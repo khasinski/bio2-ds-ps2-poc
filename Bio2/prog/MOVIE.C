@@ -116,11 +116,11 @@ VOID Init_movie_work(ULONG Id)
     switch (pMovie_tbl->Work_top)
     {
     case 0:
-        pBuff = (ULONG*)0x80198000;  // Bg_img_buf, addressed by constant
+        pBuff = (ULONG*)PSX_ADDR(0x80198000);  // Bg_img_buf, addressed by constant
         break;
 
     case 1:
-        pBuff = (ULONG*)0x8014FC20;
+        pBuff = (ULONG*)PSX_ADDR(0x8014FC20);
         break;
 
     case 2:

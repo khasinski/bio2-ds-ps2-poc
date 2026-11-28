@@ -399,11 +399,11 @@ VOID Result_init(VOID)
         pMoji--;
     } while (pMoji != &Result_moji[-1]);
     Bg_set_mode(2, 0);
-    Cd_read(RESULT_TIM, (ULONG*)0x80198000, 0, (UCHAR*)"Result");
+    Cd_read(RESULT_TIM, (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)"Result");
     Task_sleep(1);
-    Cd_read(RES_MOJI_TIM, (ULONG*)0x8011A000, 0, (UCHAR*)"Result Moji");
+    Cd_read(RES_MOJI_TIM, (ULONG*)PSX_ADDR(0x8011A000), 0, (UCHAR*)"Result Moji");
     *(USHORT*)&G.Ctpage = 0x1B15;
-    Mapping_tim((ULONG*)0x8011A000);
+    Mapping_tim((ULONG*)PSX_ADDR(0x8011A000));
     Task_sleep(1);
     Fade_set(0x200, -0x200, 7, 1);
     Main.Scrl_type = 1;
@@ -1085,6 +1085,6 @@ static const UCHAR init_tbl_mess[12] =    // result table initialiser message
 
 VOID Result_inittbl_load(VOID)
 {
-    Cd_read(INIT_TBL_DAT, (ULONG*)0x8011A000, 0, (UCHAR*)init_tbl_mess);
+    Cd_read(INIT_TBL_DAT, (ULONG*)PSX_ADDR(0x8011A000), 0, (UCHAR*)init_tbl_mess);
     memcpy16((ULONG*)&G.SaveData, RESULT_SAVE_INIT_SRC, 0x798);
 }

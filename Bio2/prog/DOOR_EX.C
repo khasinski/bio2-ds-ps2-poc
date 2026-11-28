@@ -241,17 +241,17 @@ VOID Door_proc_ex_init(VOID)
         if ((pEx->flg = (G.SaveData.Stage_no != 5)))
         {
             *(ULONG*)&G.ExData[56] = G.SaveData.ExData3[0x15] = pEx->clear_time / 60 * 60;
-            Cd_read(CLEAR1_PIX, (ULONG*)0x80198000, 0, (UCHAR*)"clear1.tim");
+            Cd_read(CLEAR1_PIX, (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)"clear1.tim");
         }
         else
         {
             *(ULONG*)&G.ExData[52] = G.SaveData.ExData3[0x14] = pEx->clear_time / 60 * 60;
-            Cd_read(CLEAR2_PIX, (ULONG*)0x80198000, 0, (UCHAR*)"clear2.tim");
+            Cd_read(CLEAR2_PIX, (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)"clear2.tim");
         }
         *(UINT*)&pEm->Move_no = 0x2;     // Move_no 2, Move_cnt 0, Hokan_flg 0, Mplay_flg 0
         Joint_move(pEm, (ULONG)pEm->pSub0_kan_t_ptr, (ULONG)pEm->pSub0_seq_t_ptr, 0x100);
 
-        Cd_read(STG_NXT, (ULONG*)0x80190000, 0, (UCHAR*)StgNxt);
+        Cd_read(STG_NXT, (ULONG*)PSX_ADDR(0x80190000), 0, (UCHAR*)StgNxt);
         Door_proc_ex_snd_load();
 
         Stage_no = G.SaveData.Stage_no;
@@ -259,7 +259,7 @@ VOID Door_proc_ex_init(VOID)
         Xa_play(0, 0);
         *(USHORT*)&G.Ctpage = 0x1F15;     // Ctpage (low byte) and Cclut (high byte) are stored together as one halfword
         G.SaveData.Stage_no = Stage_no;
-        Mapping_tim((ULONG*)0x80190000);
+        Mapping_tim((ULONG*)PSX_ADDR(0x80190000));
 
         SetPolyFT4(&Door_ex_mark_state.Ft4);
         Door_ex_mark_state.Ft4.u0 = 0;

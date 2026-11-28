@@ -709,13 +709,13 @@ VOID Config_init(VOID)
     StoreImage(&rect1, (ULONG*)Cnf_eclt);
     DrawSync(0);
 
-    ptim = (TIM_IMAGE*)Cd_read(CONFIG_TIM, (ULONG*)0x80198000, 1, (UCHAR*)"CONFIG_TIM_LD");
+    ptim = (TIM_IMAGE*)Cd_read(CONFIG_TIM, (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"CONFIG_TIM_LD");
     if ((LONG)ptim == -1)
     {
         Cnf_debug |= 1;
     }
 
-    if (OpenTIM((ULONG*)0x80198000) != 0)
+    if (OpenTIM((ULONG*)PSX_ADDR(0x80198000)) != 0)
     {
         Cnf_debug |= 2;
     }
@@ -754,7 +754,7 @@ VOID Config_exit(VOID)
     RECT rect0;         // VRAM destination rectangle for the restored CORE01 TIM and palette
     TIM_IMAGE tim_image;   // unused; reserves stack space
 
-    ret = Cd_read(CORE01_TIM, (ULONG*)0x80198000, 1, (UCHAR*)"CORE01_TIM_LD");
+    ret = Cd_read(CORE01_TIM, (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"CORE01_TIM_LD");
     Bg_set_mode(2, 0);
 
     if (ret == 0xFFFFFFFF)
@@ -764,7 +764,7 @@ VOID Config_exit(VOID)
 
     *(ULONG*)&rect0.x = 0x1000380;
     *(ULONG*)&rect0.w = 0x1000080;
-    LoadImage(&rect0, (ULONG*)0x80198000);
+    LoadImage(&rect0, (ULONG*)PSX_ADDR(0x80198000));
     DrawSync(0);
 
     *(ULONG*)&rect0.x = 0x1FE0000;
@@ -1920,7 +1920,7 @@ VOID Config_lrgb(VOID)
     };
 #endif
 
-    ret = Cd_read((UINT)lrgb_file[Cnf_lit], (ULONG*)0x80198000, 0, (UCHAR*)color_tim_ld_mess);
+    ret = Cd_read((UINT)lrgb_file[Cnf_lit], (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)color_tim_ld_mess);
     if (ret == 0xFFFFFFFF)
     {
         Cnf_debug |= 1;

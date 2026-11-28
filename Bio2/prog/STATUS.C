@@ -848,12 +848,12 @@ VOID pl_tim_load(register ENEMY_WORK* pEm)
 
     // reload the player file only for its TIM; the TMD pointers are rebuilt into the model copy
     // that Player_set left at Pl_model_copy_buf (same +3 / +10 word offsets as Player_set)
-    Buf_top = (UCHAR*)0x80198000;
-    Cd_read((ULONG)Pld_no[pEm->Id], (ULONG*)0x80198000, 1, (UCHAR*)"PLD");
-    pTbl = (PL_DATA_TBL*)(Buf_top + *(ULONG*)0x80198000);
+    Buf_top = (UCHAR*)PSX_ADDR(0x80198000);
+    Cd_read((ULONG)Pld_no[pEm->Id], (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"PLD");
+    pTbl = (PL_DATA_TBL*)(Buf_top + *(ULONG*)PSX_ADDR(0x80198000));
     pEm->Clut  = 1;
     pEm->Tpage = 0x17;
-    pBase      = (ULONG*)((UCHAR*)0x801CD414 + pTbl->Tmd_ofs);
+    pBase      = (ULONG*)((UCHAR*)PSX_ADDR(0x801CD414) + pTbl->Tmd_ofs);
     pEm->pTmd  = pBase + 3;
     pEm->pTmd2 = pBase + 10;
     G.Cclut  = 1;

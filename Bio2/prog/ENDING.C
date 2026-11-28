@@ -1367,7 +1367,7 @@ static VOID Ending_init(VOID)
     Pad_rep_set(0xF01C, 0x308);
     SetGeomScreen(200);
     SetGeomOffset(0, 0);
-    G.pFree_work = (UCHAR*)0x8012A000;
+    G.pFree_work = (UCHAR*)PSX_ADDR(0x8012A000);
     Main.Vloop = 0;
     Ending_load_err_flag_0 = 0;
     if ((G.System_flg & SYS_EX_BATTLE) != 0)
@@ -1397,9 +1397,9 @@ static VOID Ending_init(VOID)
     // The load area holds the EDT at its start, the VH at +0xC0 and the VB at +0xCE0 of
     // ROOM800.SND, and G.pFree_work then advances by the read size.
     Ending_room_wrk0.Reverb_lv = 0;
-    Ending_room_wrk0.pEdt0 = (ULONG*)0x8012A000;
-    Ending_room_wrk0.pVh0 = (ULONG*)0x8012A0C0;
-    Ending_room_wrk0.pVb0 = (ULONG*)0x8012ACE0;
+    Ending_room_wrk0.pEdt0 = (ULONG*)PSX_ADDR(0x8012A000);
+    Ending_room_wrk0.pVh0 = (ULONG*)PSX_ADDR(0x8012A0C0);
+    Ending_room_wrk0.pVb0 = (ULONG*)PSX_ADDR(0x8012ACE0);
     pFree = &G.pFree_work;
     G.pRoom = &Ending_room_wrk0;
     *pFree += read_size;
@@ -2935,7 +2935,7 @@ static VOID Ending_tim_load(UINT Tim_no)
 {
     ULONG read_ret;     // Cd_read's result (0xFFFFFFFF on failure)
 
-    read_ret = Cd_read((UINT)*(Ending_tim_sect_tbl + (Tim_no & 0xFF)), (ULONG*)0x80198000, 0, (UCHAR*)"END_TIM_LD");
+    read_ret = Cd_read((UINT)*(Ending_tim_sect_tbl + (Tim_no & 0xFF)), (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)"END_TIM_LD");
     if (read_ret == 0xFFFFFFFF)
     {
         Ending_load_err_flag_0 |= 1;

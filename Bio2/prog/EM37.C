@@ -2728,7 +2728,7 @@ static ENEMY_WORK* EM37_Set_enemy_work(UCHAR Id, ENEMY_WORK* pMoto)
     pEm = (ENEMY_WORK*)Mem_top;
     Mem_top += sizeof(ENEMY_WORK);
 
-    if (Mem_top > 0x8018FFFF)
+    if (Mem_top > PSX_ADDR(0x8018FFFF))
     {
         pEm->Be_flg = 0;
         if (Flg)

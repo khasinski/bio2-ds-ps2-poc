@@ -2325,7 +2325,7 @@ VOID Cardaccess_init(CHAR Mode)
     Fade_adjust(3, 0, 0, (RECT*)0);
     Memclr(pMw, 0x47B);
     Main.Vloop = 2;
-    Cd_read(TYPE00_PIX, (ULONG*)0x80198000, 0, (UCHAR*)"MEMORY CARD BG");
+    Cd_read(TYPE00_PIX, (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)"MEMORY CARD BG");
     Bg_set_mode(0, 0);
     Fade_set(0x200, -0x1800, 7, 1);
     while (Status = Fade_status(0), Status == 0)

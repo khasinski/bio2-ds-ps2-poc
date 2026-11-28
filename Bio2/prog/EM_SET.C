@@ -3038,7 +3038,7 @@ SET_EM_JMP* Room_Enemy_tbl[8] =
 #define EM_WORK_SIZE 0x248
 
 // Enemy overlay load area: two 0xD000-byte banks at a fixed address.
-#define EM_OV_LOAD_BASE ((UCHAR (*)[0xD000])0x80100000)
+#define EM_OV_LOAD_BASE ((UCHAR (*)[0xD000])PSX_ADDR(0x80100000))
 
 // Enemy overlay bank size (two banks at Em_ov_bank)
 #define EM_OV_BANK_SIZE 0xD000
@@ -3231,7 +3231,7 @@ ENEMY_WORK* Set_enemy_work(UCHAR Id)
     pEm = (ENEMY_WORK*)Mem_top;
     Mem_top += EM_WORK_SIZE;
 
-    if (Mem_top > 0x8018FFFF)
+    if (Mem_top > PSX_ADDR(0x8018FFFF))
     {
         pEm->Be_flg = 0;
         if (Flg)
@@ -3315,7 +3315,7 @@ ENEMY_WORK* Set_enemy_work(UCHAR Id)
 
     // Link the parts work behind the enemy work
     Mem_top = PartsWork_set(pEm, Mem_top);
-    if (Mem_top > 0x8018FFFF || Mem_top + Mem_ck_Parts_work(pMoto) > 0x8018FFFF)
+    if (Mem_top > PSX_ADDR(0x8018FFFF) || Mem_top + Mem_ck_Parts_work(pMoto) > PSX_ADDR(0x8018FFFF))
     {
         // Out of memory: roll back
         pEm->Be_flg = 0;

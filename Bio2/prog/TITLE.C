@@ -1058,13 +1058,13 @@ VOID Title_ex_init(VOID)
     Main.Vloop = 0;
     G.System_flg |= SYS_EX_BATTLE;
     Snd_sys_core_set(20, 0);
-    Cd_read(EXTITLE1_TIM, (ULONG*)0x8011A000 /* Tex_tim_buf */, 0, (UCHAR*)"Extitle1");
+    Cd_read(EXTITLE1_TIM, (ULONG*)PSX_ADDR(0x8011A000) /* Tex_tim_buf */, 0, (UCHAR*)"Extitle1");
     *(USHORT*)&G.Ctpage = 0x1C0B;  // sets Ctpage 11 and Cclut 28 in one halfword store
-    Mapping_tim((ULONG*)0x8011A000 /* Tex_tim_buf */);
+    Mapping_tim((ULONG*)PSX_ADDR(0x8011A000) /* Tex_tim_buf */);
     Main.Scrl_type = 1;
     Fade_set(0x203, 0, 7, 0);
     Fade_adjust(3, 0x7C00, 0, (RECT*)0x0);
-    Cd_read(EXTITLE_TIM, (ULONG*)0x80198000 /* Bg_img_buf */, 0, (UCHAR*)"Extitle");
+    Cd_read(EXTITLE_TIM, (ULONG*)PSX_ADDR(0x80198000) /* Bg_img_buf */, 0, (UCHAR*)"Extitle");
     Moji_set_work();
     Ti.Kido = 0xF8;
     Ti.Disp_add = 2;
@@ -1679,7 +1679,7 @@ VOID Title(VOID)
 
     Pad_rep_set(0xF000, 0x60A);
     Ti.Main_rtn = 0;
-    Title_prim = (TITLE_PRIM*)0x8018F040;  // Prim_work_buf, addressed by constant
+    Title_prim = (TITLE_PRIM*)PSX_ADDR(0x8018F040);  // Prim_work_buf, addressed by constant
     Moji_set_work();
     // ExData[0] set means the extra-mode data is present: start in the extra-mode result state and load
     // the ROOM800.SND sound block into the free work area before the title runs; the read is repeated
@@ -1688,15 +1688,15 @@ VOID Title(VOID)
     {
         Ti.Main_rtn = 7;
         Snd_sys_core_set(17, 0);
-        G.pFree_work = (UCHAR*)0x80168000;
+        G.pFree_work = (UCHAR*)PSX_ADDR(0x80168000);
         do
         {
             read_size = Cd_read(ROOM800_SND, (ULONG*)G.pFree_work, 1, (UCHAR*)"ROOM800_SND_LD");
         } while (read_size == 0xFFFFFFFF);
         Ex_room_work.Reverb_lv = 0;
-        Ex_room_work.pEdt0 = (ULONG*)0x80168000;
-        Ex_room_work.pVh0 = (ULONG*)0x801680C0;
-        Ex_room_work.pVb0 = (ULONG*)0x80168CE0;
+        Ex_room_work.pEdt0 = (ULONG*)PSX_ADDR(0x80168000);
+        Ex_room_work.pVh0 = (ULONG*)PSX_ADDR(0x801680C0);
+        Ex_room_work.pVb0 = (ULONG*)PSX_ADDR(0x80168CE0);
         G.pFree_work += read_size;
         G.pRoom = &Ex_room_work;
         Snd_sys_room_set();
@@ -1752,15 +1752,15 @@ VOID Capcom_logo(VOID)
 
 VOID Title_bg_load(VOID)
 {
-    Cd_read(TIT_BG_TIM, (ULONG*)0x80132420 /* Title_bg_work_buf */, 0, (UCHAR*)"Title BG");
-    Cd_read(TMOJI_TIM, (ULONG*)0x8011A000 /* Tex_tim_buf */, 0, (UCHAR*)"Tmoji BG");
+    Cd_read(TIT_BG_TIM, (ULONG*)PSX_ADDR(0x80132420) /* Title_bg_work_buf */, 0, (UCHAR*)"Title BG");
+    Cd_read(TMOJI_TIM, (ULONG*)PSX_ADDR(0x8011A000) /* Tex_tim_buf */, 0, (UCHAR*)"Tmoji BG");
     *(USHORT*)&G.Ctpage = 0x1E08;  // sets Ctpage 8 and Cclut 30 in one halfword store
-    Mapping_tim((ULONG*)0x8011A000 /* Tex_tim_buf */);
+    Mapping_tim((ULONG*)PSX_ADDR(0x8011A000) /* Tex_tim_buf */);
 }
 
 VOID Title_bg_reload(VOID)
 {
-    memcpy16((ULONG*)0x80198000 /* Bg_img_buf */, (ULONG*)0x80132420 /* Title_bg_work_buf */, 0x25814);
+    memcpy16((ULONG*)PSX_ADDR(0x80198000) /* Bg_img_buf */, (ULONG*)PSX_ADDR(0x80132420) /* Title_bg_work_buf */, 0x25814);
 }
 
 VOID Title_init(VOID)
@@ -2512,26 +2512,26 @@ VOID Title_spy_init(VOID)
     {
         Snd_sys_core_set(19, 0);
         // Tex_tim_buf, addressed by constant
-        Cd_read(TOFULOGO_TIM, (ULONG*)0x8011A000, 0, (UCHAR*)"Toufu logo");
+        Cd_read(TOFULOGO_TIM, (ULONG*)PSX_ADDR(0x8011A000), 0, (UCHAR*)"Toufu logo");
     }
     else
     {
         Snd_sys_core_set(18, 0);
-        Cd_read(SPY_LOGO_TIM, (ULONG*)0x8011A000, 0, (UCHAR*)"Spy logo");
+        Cd_read(SPY_LOGO_TIM, (ULONG*)PSX_ADDR(0x8011A000), 0, (UCHAR*)"Spy logo");
     }
     *(USHORT*)&G.Ctpage = 0x1C0B;  // sets Ctpage 11 and Cclut 28 in one halfword store
-    Mapping_tim((ULONG*)0x8011A000);
+    Mapping_tim((ULONG*)PSX_ADDR(0x8011A000));
     Main.Scrl_type = 1;
     Fade_set(0x203, 0, 7, 0);
     Fade_adjust(3, 0x7C00, 0, (RECT*)0x0);
     if ((G.System_flg & SYS_TOFU_SURVIVOR) != 0)
     {
         // Bg_img_buf, addressed by constant
-        Cd_read(TITLE_O2_TIM, (ULONG*)0x80198000, 0, (UCHAR*)"Title_o2");
+        Cd_read(TITLE_O2_TIM, (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)"Title_o2");
     }
     else
     {
-        Cd_read(TITLE_O_TIM, (ULONG*)0x80198000, 0, (UCHAR*)"Title_o");
+        Cd_read(TITLE_O_TIM, (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)"Title_o");
     }
     Moji_set_work();
     ti->Disp_add = 2;
@@ -2865,9 +2865,9 @@ Title_info_restart:
 VOID Init_tbl_load(VOID)
 {
     register GLOBAL* pG = &G;  // local alias for global G state
-    UCHAR (*Init_tbl)[0x798] = (UCHAR (*)[0x798])0x8018D270;  // save-data init table buffer
+    UCHAR (*Init_tbl)[0x798] = (UCHAR (*)[0x798])PSX_ADDR(0x8018D270);  // save-data init table buffer
 
-    G.pFree_work = (UCHAR*)0x8011A000;  // Tex_tim_buf
+    G.pFree_work = (UCHAR*)PSX_ADDR(0x8011A000);  // Tex_tim_buf
     Cd_read(INIT_TBL_DAT, (ULONG*)Init_tbl, 0, (UCHAR*)"Init tbl");
     memcpy16((ULONG*)&pG->SaveData, (ULONG*)Init_tbl[G.Dummy8[1]], 0x798);
 }

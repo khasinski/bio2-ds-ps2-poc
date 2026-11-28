@@ -679,7 +679,7 @@ VOID Snd_sys_init_sub(VOID)
         *(ULONG*)(sel_no + i * 0x20 + 24) = 0;
         *(ULONG*)(sel_no + i * 0x20 + 28) = 0;
     } while (i != 0);
-    pEdt_adr[0] = (EDT_TABLE_WORK*)0x801FB700;    // door sound bank buffer, addressed by a fixed-RAM constant
+    pEdt_adr[0] = (EDT_TABLE_WORK*)PSX_ADDR(0x801FB700);    // door sound bank buffer, addressed by a fixed-RAM constant
     pEdt_adr[1] = (EDT_TABLE_WORK*)Arms_edt_buf;
     pEdt_adr[5] = 0;
     pEdt_adr[3] = 0;
@@ -822,8 +822,8 @@ retry:
     Retry = 0;
     if (sw == 4)
     {
-        Cd_read(Core_vbd[core_type_no], (ULONG*)0x80198000, 0, (UCHAR*)"              CORE VBD");
-        if (SsVabTransBody((UCHAR*)0x80198000, ((SCHAR*)Vab_id)[4]) == -1)
+        Cd_read(Core_vbd[core_type_no], (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)"              CORE VBD");
+        if (SsVabTransBody((UCHAR*)PSX_ADDR(0x80198000), ((SCHAR*)Vab_id)[4]) == -1)
         {
             Retry2++;
             Snd_vab_close(((SCHAR*)Vab_id)[4], 0x1020);
@@ -841,7 +841,7 @@ give_up:
     }
     else
     {
-        if (Cd_read_s(Core_vbd[core_type_no], 0, (ULONG*)0x801BFA14, ((SCHAR*)Vab_id)[4], (UCHAR*)"              CORE VBD") == -1) goto retry;
+        if (Cd_read_s(Core_vbd[core_type_no], 0, (ULONG*)PSX_ADDR(0x801BFA14), ((SCHAR*)Vab_id)[4], (UCHAR*)"              CORE VBD") == -1) goto retry;
         Pl_set_packet();
     }
     Task_sleep(1);
@@ -905,7 +905,7 @@ retry:
         goto retry;
     }
     retry_cnt = 0;
-    cd_ret = Cd_read_s((UINT)((USHORT*)Arms_vbd)[arms_type_no], 0, (ULONG*)0x801BFA14, (INT)(SCHAR)Vab_id[1], (UCHAR*)"              ARMS VBD");    // 0x801BFA14 is the Font_tim_buf scratch buffer
+    cd_ret = Cd_read_s((UINT)((USHORT*)Arms_vbd)[arms_type_no], 0, (ULONG*)PSX_ADDR(0x801BFA14), (INT)(SCHAR)Vab_id[1], (UCHAR*)"              ARMS VBD");    // 0x801BFA14 is the Font_tim_buf scratch buffer
     if (cd_ret != 0xFFFFFFFF)
     {
         Pl_set_packet();
@@ -1011,14 +1011,14 @@ retry:
         *((SCHAR*)&Vab_id[3]) = -1;
     }
     if (enem_type_no == 0xFF) return;
-    pEdt_adr[3] = (EDT_TABLE_WORK*)0x801F8E10;    // Enemy_edt, fixed RAM
+    pEdt_adr[3] = (EDT_TABLE_WORK*)PSX_ADDR(0x801F8E10);    // Enemy_edt, fixed RAM
     Cd.Fsize = EnemSE_floc[enem_type_no * 2].size;
     Cd.Fno = ENEMSE_VBS;
     Cd.Fsector = ((UINT)floc[ENEMSE_VBS].sector + (UINT)floc[ENEMSE_VBS].sec_high * 0x10000) +
                  ((UINT)EnemSE_floc[enem_type_no * 2].sector + (UINT)EnemSE_floc[enem_type_no * 2].sec_high * 0x10000);
     Cd.Fsum = EnemSE_floc[enem_type_no * 2].sum;
-    cd_ret = Cd_read(ENEMSE_VBS, (ULONG*)0x801F8E10, 3, (UCHAR*)"              ENEM EDT");    // Enemy_edt, fixed RAM
-    pVh_tbl[3] = (ULONG*)((UCHAR*)0x801F8E10 + EDT_VAB_OFS((UCHAR*)0x801F8E10, cd_ret));    // Enemy_edt, fixed RAM
+    cd_ret = Cd_read(ENEMSE_VBS, (ULONG*)PSX_ADDR(0x801F8E10), 3, (UCHAR*)"              ENEM EDT");    // Enemy_edt, fixed RAM
+    pVh_tbl[3] = (ULONG*)((UCHAR*)PSX_ADDR(0x801F8E10) + EDT_VAB_OFS((UCHAR*)PSX_ADDR(0x801F8E10), cd_ret));    // Enemy_edt, fixed RAM
     do
     {
         Task_sleep(1);
@@ -1043,7 +1043,7 @@ retry:
     Cd.Fsector = ((UINT)floc[ENEMSE_VBS].sector + (UINT)floc[ENEMSE_VBS].sec_high * 0x10000) +
                  ((UINT)EnemSE_floc[enem_type_no * 2 | 1].sector + (UINT)EnemSE_floc[enem_type_no * 2 | 1].sec_high * 0x10000);
     Cd.Fsum = EnemSE_floc[enem_type_no * 2 | 1].sum;
-    snd_buf = Cd_read_s(ENEMSE_VBS, 1, (ULONG*)0x801BFA14, (INT)(SCHAR)Vab_id[3], (UCHAR*)"              ENEM VBD");    // 0x801BFA14 is the Font_tim_buf scratch buffer
+    snd_buf = Cd_read_s(ENEMSE_VBS, 1, (ULONG*)PSX_ADDR(0x801BFA14), (INT)(SCHAR)Vab_id[3], (UCHAR*)"              ENEM VBD");    // 0x801BFA14 is the Font_tim_buf scratch buffer
     if (snd_buf != 0xFFFFFFFF)
     {
         Pl_set_packet();

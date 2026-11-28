@@ -23,16 +23,16 @@ extern ULONG _STAGE1_obj;    // STAGE1.BIN load address symbol
 extern ULONG _RESULT_obj;    // RESULT.BIN load address symbol
 extern ULONG __sbss_obj;    // overlay .sbss start address symbol
 
-static ULONG* Rdata_org RDATA = (ULONG*)0x80200000;    // base of the overlay load-address area
-ULONG* Block_adr RDATA = (ULONG*)0x80200000;    // Block table load destination
-ULONG* Floor_adr RDATA = (ULONG*)0x80200000;    // Floor table load destination
-ULONG* T_Psp_adr RDATA = (ULONG*)0x80200000;    // T_Psp table load destination
-ULONG* Light_adr RDATA = (ULONG*)0x80200000;    // Light table load destination
-ULONG* Sc_atari_adr RDATA = (ULONG*)0x80200000;    // Sc_atari table load destination
-ULONG* T_Snd_adr RDATA = (ULONG*)0x80200000;    // T_Snd table load destination
-ULONG* T_Esp_adr RDATA = (ULONG*)0x80200000;    // T_Esp table load destination
-ULONG* T_em_set_adr RDATA = (ULONG*)0x80200000;    // T_em_set table load destination
-ULONG* T_sce_at_adr RDATA = (ULONG*)0x80200000;    // T_sce_at table load destination
+static ULONG* Rdata_org RDATA = (ULONG*)PSX_ADDR(0x80200000);    // base of the overlay load-address area
+ULONG* Block_adr RDATA = (ULONG*)PSX_ADDR(0x80200000);    // Block table load destination
+ULONG* Floor_adr RDATA = (ULONG*)PSX_ADDR(0x80200000);    // Floor table load destination
+ULONG* T_Psp_adr RDATA = (ULONG*)PSX_ADDR(0x80200000);    // T_Psp table load destination
+ULONG* Light_adr RDATA = (ULONG*)PSX_ADDR(0x80200000);    // Light table load destination
+ULONG* Sc_atari_adr RDATA = (ULONG*)PSX_ADDR(0x80200000);    // Sc_atari table load destination
+ULONG* T_Snd_adr RDATA = (ULONG*)PSX_ADDR(0x80200000);    // T_Snd table load destination
+ULONG* T_Esp_adr RDATA = (ULONG*)PSX_ADDR(0x80200000);    // T_Esp table load destination
+ULONG* T_em_set_adr RDATA = (ULONG*)PSX_ADDR(0x80200000);    // T_em_set table load destination
+ULONG* T_sce_at_adr RDATA = (ULONG*)PSX_ADDR(0x80200000);    // T_sce_at table load destination
 ULONG* pTitle_adr RDATA = &_TITLE_obj;    // TITLE.BIN load destination
 ULONG* Diedemo_adr RDATA = &_DIEDEMO_obj;    // DIEDEMO.BIN load destination
 ULONG* pEnding_adr RDATA = &_ENDING_obj;    // ENDING.BIN load destination

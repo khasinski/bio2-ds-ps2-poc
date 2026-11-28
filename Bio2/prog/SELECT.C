@@ -709,7 +709,7 @@ VOID Select_mapping_tim(ULONG* pTim)
 
 VOID Select_bg_load(VOID)
 {
-    Cd_read(SELECT_B_TIM, (ULONG*)0x80198000, 0, (UCHAR*)"Select BG");
+    Cd_read(SELECT_B_TIM, (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)"Select BG");
     Cd_read(SELECT_W_TIM, SELECT_HEAP_BASE, 0, (UCHAR*)"Select\0\0\0\0\0");
 
     *(USHORT*)&G.Ctpage = 0x0F1A; // Ctpage 0x1A and Cclut 0x0F packed into one halfword store

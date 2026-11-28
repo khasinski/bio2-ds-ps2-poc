@@ -1122,12 +1122,12 @@ static VOID Stage6_init(VOID)
     Stage6_cut_sel_0 = (UCHAR)G.SaveData.Cut_no;
     for (i = 0; i < 3; i++)
     {
-        while (Cd_read(Stage6_file_tbl[i], (ULONG*)0x80198000, 1, (UCHAR*)"OP_TIM_LD") == -1)
+        while (Cd_read(Stage6_file_tbl[i], (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"OP_TIM_LD") == -1)
         {
             ;
         }
         G.Ctpage = i + 12;
-        Mapping_tim((ULONG*)0x80198000);
+        Mapping_tim((ULONG*)PSX_ADDR(0x80198000));
         Task_sleep(1);
     }
     // plays the stage 7 XA cutscene, then restores the stage number

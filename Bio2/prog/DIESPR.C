@@ -47,7 +47,7 @@ VOID Die_spr_init(VOID)
 {
     // one halfword store sets both adjacent UCHAR fields Ctpage/Cclut
     *(USHORT*)&G.Ctpage = 0x1F15;
-    Mapping_tim((ULONG*)0x80198000);
+    Mapping_tim((ULONG*)PSX_ADDR(0x80198000));
     pDiespr = (DIESPR*)Die_spr_work;
     pDiespr->Rno = 0;
     pDiespr->Ctr = 0;
@@ -695,32 +695,32 @@ VOID Die_spr_load(VOID)
     switch (die_type)
     {
     case 0x00:
-        Cd_read(DIED00_DIE, (ULONG*)0x80198000, 1, (UCHAR*)"DIED00.DIE");
+        Cd_read(DIED00_DIE, (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"DIED00.DIE");
         break;
     case 0x01:
     case 0x03:
     case 0x05:
     case 0x07:
     case 0x09:
-        Cd_read(DIED01_DIE, (ULONG*)0x80198000, 1, (UCHAR*)"DIED01.DIE");
+        Cd_read(DIED01_DIE, (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"DIED01.DIE");
         break;
     case 0x0E:
-        Cd_read(DIED0E_DIE, (ULONG*)0x80198000, 1, (UCHAR*)"DIED0E.DIE");
+        Cd_read(DIED0E_DIE, (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"DIED0E.DIE");
         break;
     case 0x0F:
-        Cd_read(DIED0F_DIE, (ULONG*)0x80198000, 1, (UCHAR*)"DIED0F.DIE");
+        Cd_read(DIED0F_DIE, (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"DIED0F.DIE");
         break;
     case 0x0C:
-        Cd_read(DIED0C_DIE, (ULONG*)0x80198000, 1, (UCHAR*)"DIED0C.DIE");
+        Cd_read(DIED0C_DIE, (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"DIED0C.DIE");
         break;
     case 0x0D:
-        Cd_read(DIED0D_DIE, (ULONG*)0x80198000, 1, (UCHAR*)"DIED0D.DIE");
+        Cd_read(DIED0D_DIE, (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"DIED0D.DIE");
         break;
     case 0x0B:
-        Cd_read(DIED0B_DIE, (ULONG*)0x80198000, 1, (UCHAR*)"DIED0B.DIE");
+        Cd_read(DIED0B_DIE, (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"DIED0B.DIE");
         break;
     default:
-        Cd_read(DIED00_DIE, (ULONG*)0x80198000, 1, (UCHAR*)"DIED00.DIE");
+        Cd_read(DIED00_DIE, (ULONG*)PSX_ADDR(0x80198000), 1, (UCHAR*)"DIED00.DIE");
         break;
     }
 }
@@ -729,7 +729,7 @@ VOID Die_snd_trans(ULONG Size)
 {
     CHAR* pVab_id4;     // Vab_id slot 4, tested for a loaded VAB
 
-    memcpy(Arms_edt_buf, (UCHAR*)0x801A4220, Size);
+    memcpy(Arms_edt_buf, (UCHAR*)PSX_ADDR(0x801A4220), Size);
     pVab_id4 = &Vab_id[4];
     pVh_tbl[4] = (ULONG*)(Arms_edt_buf + EDT_VAB_OFS(Arms_edt_buf, Size));
     if (-1 < (SCHAR)*pVab_id4)
@@ -743,5 +743,5 @@ VOID Die_snd_trans(ULONG Size)
     {
         Vab_id[4] = SsVabOpenHeadSticky((UCHAR*)pVh_tbl[4], 4, 0x1020);
     } while ((SCHAR)Vab_id[4] == -1);
-    SsVabTransBody((UCHAR*)0x801A4E88, (SHORT)(SCHAR)Vab_id[4]);
+    SsVabTransBody((UCHAR*)PSX_ADDR(0x801A4E88), (SHORT)(SCHAR)Vab_id[4]);
 }

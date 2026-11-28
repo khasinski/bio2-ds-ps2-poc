@@ -40,7 +40,7 @@ VOID St_init01(VOID)
 
     pSt = &St;
 
-    Cd_read(ITEMALL_PIX, (ULONG*)0x8019C000, 0, (UCHAR*)"ITEM_ALL");
+    Cd_read(ITEMALL_PIX, (ULONG*)PSX_ADDR(0x8019C000), 0, (UCHAR*)"ITEM_ALL");
     pSt->Main_rtn = 1;
     St.Sub_rtn0 = 3;
 
@@ -54,7 +54,7 @@ VOID St_init01(VOID)
 
     pG = &G;
     Pix_trans_pl(7, pG->SaveData.Item_boxwork[pSt->Ibox_sel].Id,
-        (ULONG*)(0x8019C000 + pG->SaveData.Item_boxwork[pSt->Ibox_sel].Id * 0x4B0));
+        (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_boxwork[pSt->Ibox_sel].Id * 0x4B0));
 
     Move_x = 1;
     sw = 0;
@@ -64,7 +64,7 @@ VOID St_init01(VOID)
     {
         i--;
         Pix_trans_pl(i * 3 + 10, pG->SaveData.Item_boxwork[(pSt->Ibox_sel + i) & 0x3F].Id,
-            (ULONG*)(0x8019C000 + pG->SaveData.Item_boxwork[(pSt->Ibox_sel + i) & 0x3F].Id * 0x4B0));
+            (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_boxwork[(pSt->Ibox_sel + i) & 0x3F].Id * 0x4B0));
     } while (i != 0);
 
     Fade_set(0x200, -0x1800, 7, 1);
@@ -434,7 +434,7 @@ num_add:
                         pG->SaveData.Item_boxwork[sel].Num = 0;
                         pG->SaveData.Item_boxwork[sel].Size = 0;
 
-                        Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(0x8019C000 + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
+                        Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
                         return;
                     }
                 }
@@ -465,8 +465,8 @@ num_add:
         pG->SaveData.Item_boxwork[sel].Num = bk_work.Num;
         pG->SaveData.Item_boxwork[sel].Size = bk_work.Size;
 
-        Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(0x8019C000 + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
-        Pix_trans(main_idx / 2 + main_idx, (ULONG*)(0x8019C000 + pG->SaveData.Item_work[main_idx].Id * 0x4B0));
+        Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
+        Pix_trans(main_idx / 2 + main_idx, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_work[main_idx].Id * 0x4B0));
 
         Sort_item();
         break;
@@ -507,9 +507,9 @@ no_space:
             pG->SaveData.Item_boxwork[sel].Num = bk_work.Num;
             pG->SaveData.Item_boxwork[sel].Size = bk_work.Size;
 
-            Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(0x8019C000 + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
-            Pix_trans(0, (ULONG*)(0x8019C000 + pG->SaveData.Item_work[0].Id * 0x4B0));
-            Pix_trans(1, (ULONG*)(0x8019C000 + (pG->SaveData.Item_work[0].Id + 0x56) * 0x4B0));
+            Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
+            Pix_trans(0, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_work[0].Id * 0x4B0));
+            Pix_trans(1, (ULONG*)(PSX_ADDR(0x8019C000) + (pG->SaveData.Item_work[0].Id + 0x56) * 0x4B0));
         }
         break;
 
@@ -553,8 +553,8 @@ no_space:
         pG->SaveData.Item_boxwork[sel].Num = bk_work.Num;
         pG->SaveData.Item_boxwork[sel].Size = 3;
 
-        Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(0x8019C000 + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
-        Pix_trans(space_num / 2 + space_num, (ULONG*)(0x8019C000 + pG->SaveData.Item_work[space_num].Id * 0x4B0));
+        Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
+        Pix_trans(space_num / 2 + space_num, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_work[space_num].Id * 0x4B0));
         break;
 
     case 3:
@@ -575,9 +575,9 @@ no_space:
             pG->SaveData.Item_boxwork[sel].Num = bk_work.Num;
             pG->SaveData.Item_boxwork[sel].Size = 3;
 
-            Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(0x8019C000 + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
-            Pix_trans(main_idx / 2 + main_idx, (ULONG*)(0x8019C000 + pG->SaveData.Item_work[main_idx].Id * 0x4B0));
-            Pix_trans((main_idx + 1) / 2 + main_idx + 1, (ULONG*)(0x8019C000 + (pG->SaveData.Item_work[main_idx].Id + 0x56) * 0x4B0));
+            Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
+            Pix_trans(main_idx / 2 + main_idx, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_work[main_idx].Id * 0x4B0));
+            Pix_trans((main_idx + 1) / 2 + main_idx + 1, (ULONG*)(PSX_ADDR(0x8019C000) + (pG->SaveData.Item_work[main_idx].Id + 0x56) * 0x4B0));
         }
         else
         {
@@ -596,9 +596,9 @@ no_space:
             pG->SaveData.Item_boxwork[sel].Num = bk_work.Num;
             pG->SaveData.Item_boxwork[sel].Size = 3;
 
-            Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(0x8019C000 + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
-            Pix_trans(main_idx / 2 + main_idx, (ULONG*)(0x8019C000 + (pG->SaveData.Item_work[main_idx].Id + 0x56) * 0x4B0));
-            Pix_trans((main_idx - 1) / 2 + main_idx - 1, (ULONG*)(0x8019C000 + pG->SaveData.Item_work[main_idx].Id * 0x4B0));
+            Pix_trans_pl(16, pG->SaveData.Item_boxwork[sel].Id, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_boxwork[sel].Id * 0x4B0));
+            Pix_trans(main_idx / 2 + main_idx, (ULONG*)(PSX_ADDR(0x8019C000) + (pG->SaveData.Item_work[main_idx].Id + 0x56) * 0x4B0));
+            Pix_trans((main_idx - 1) / 2 + main_idx - 1, (ULONG*)(PSX_ADDR(0x8019C000) + pG->SaveData.Item_work[main_idx].Id * 0x4B0));
         }
         break;
     }
@@ -643,10 +643,10 @@ VOID St_init_itembox(VOID)
     register ULONG i;  // sprite index, counted down
     register ULONG j;  // copy counter, counted down from 2
 
-    pft4 = (POLY_FT4*)0x80198000;   // St_prim_a
-    pf4 = (POLY_F4*)0x80198800;     // St_prim_b
-    lf2 = (LINE_F2*)0x80199000;     // St_prim_c
-    sp = (SPRT*)0x80199200;         // St_prim_d
+    pft4 = (POLY_FT4*)PSX_ADDR(0x80198000);   // St_prim_a
+    pf4 = (POLY_F4*)PSX_ADDR(0x80198800);     // St_prim_b
+    lf2 = (LINE_F2*)PSX_ADDR(0x80199000);     // St_prim_c
+    sp = (SPRT*)PSX_ADDR(0x80199200);         // St_prim_d
     clut = GetClut(0, 0x1E7);
 
     // init item box icon sprites
@@ -781,10 +781,10 @@ VOID St_disp_itembox(VOID)
 
     pG = &G;
     pSt = &St;
-    pft4 = (POLY_FT4*)0x80198000;   // St_prim_a
-    pf4 = (POLY_F4*)0x80198800;     // St_prim_b
-    lf2 = (LINE_F2*)0x80199000;     // St_prim_c
-    sp = (SPRT*)0x80199200;         // St_prim_d
+    pft4 = (POLY_FT4*)PSX_ADDR(0x80198000);   // St_prim_a
+    pf4 = (POLY_F4*)PSX_ADDR(0x80198800);     // St_prim_b
+    lf2 = (LINE_F2*)PSX_ADDR(0x80199000);     // St_prim_c
+    sp = (SPRT*)PSX_ADDR(0x80199200);         // St_prim_d
 
     pOt = &G.Ot0[pG->Cbuf_id][2];
     pOt2 = &G.Ot0[pG->Cbuf_id][6];

@@ -1458,7 +1458,7 @@ VOID St_init_disp_num(VOID)
     register SPRT* sp;  // digit sprite pool cursor
     register ULONG i;  // sprite count remaining, counted down
 
-    sp = (SPRT*)0x80199600; // St_num_sprt
+    sp = (SPRT*)PSX_ADDR(0x80199600); // St_num_sprt
     i = 160;
     do
     {
@@ -1484,7 +1484,7 @@ VOID St_disp_num(VOID)
     register ULONG per;  // suffix glyph selector: 10 when Item_num_col bit 7 is set, passed in bits 16-23 of the print mode
     register LONG add;  // y offset of the item-box row scrolling in (0x52 below the list, -0x26 above it)
 
-    sp = (SPRT*)0x80199600; // St_num_sprt
+    sp = (SPRT*)PSX_ADDR(0x80199600); // St_num_sprt
     pSt = &St;
     i_data = Item_data_tbl;
     i = 13;
@@ -1492,7 +1492,7 @@ VOID St_disp_num(VOID)
 
     if (G.Cbuf_id != 0)
     {
-        sp = (SPRT*)0x80199600 + 1; // St_num_sprt + 1
+        sp = (SPRT*)PSX_ADDR(0x80199600) + 1; // St_num_sprt + 1
     }
     // Slots 12 down to 0: Item_work has 11 entries, so slots 11 and 12 read the first two Item_boxwork entries.
     do
@@ -1639,7 +1639,7 @@ VOID St_init_disp_cursol0(VOID)
     register ULONG i;  // sprite index, counted down over Cursol0_char_tbl
     register ULONG j;  // copy counter, counted down from 2
 
-    sp = (SPRT*)0x8019BC00; // St_cursol0_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019BC00); // St_cursol0_sprt
     pSt = &St;
     clut = GetClut(0x100, 0x1EB);
     i = 3;
@@ -1683,7 +1683,7 @@ VOID St_disp_cursol0(register ULONG type)
     // im keeps Icursol_main zero-extended in one register for the compare, mask and shift below
     register ULONG im;  // cursor slot copied from Icursol_main
 
-    sp = (SPRT*)0x8019BC00; // St_cursol0_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019BC00); // St_cursol0_sprt
     i = 3;
     ot = &G.Ot0[G.Cbuf_id][2];
     pSt = &St;
@@ -1748,7 +1748,7 @@ VOID St_init_disp_cursol1(VOID)
     register ULONG i;  // sprite index, counted down over Cursol1_char_tbl
     register ULONG j;  // copy counter, counted down from 2
 
-    sp = (SPRT*)0x8019BD00; // St_cursol1_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019BD00); // St_cursol1_sprt
     clut = GetClut(0x100, 0x1EB);
     pSt = &St;
     i = 2;
@@ -1792,7 +1792,7 @@ VOID St_disp_cursol1(register ULONG type)
     // im keeps Icursol_sub zero-extended in one register for the compare, mask and shift below
     register ULONG im;  // cursor slot copied from Icursol_sub
 
-    sp = (SPRT*)0x8019BD00; // St_cursol1_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019BD00); // St_cursol1_sprt
     i = 2;
     ot = &G.Ot0[G.Cbuf_id][2];
     pSt = &St;
@@ -1852,7 +1852,7 @@ VOID St_init_disp_face(VOID)
     register ULONG i;  // sprite index, counted down over Face_char_tbl
     register ULONG j;  // copy counter, counted down from 2
 
-    sp = (SPRT*)0x80198700; // St_face_sprt
+    sp = (SPRT*)PSX_ADDR(0x80198700); // St_face_sprt
     clut = GetClut(0, 0x1E4);
     i = 13;
     if (G.Player.Id == 13)
@@ -1907,7 +1907,7 @@ VOID St_init_disp_face(VOID)
             j--;
         } while (j != 0);
     } while (i != 0);
-    sp = (SPRT*)0x80198A00; // St_face_sprt2
+    sp = (SPRT*)PSX_ADDR(0x80198A00); // St_face_sprt2
     i = 10;
     do
     {
@@ -1942,8 +1942,8 @@ VOID St_disp_face(VOID)
     register LONG x1;  // sub-face origin x (Sub_pos_x plus sx)
     register LONG y1;  // sub-face origin y (Sub_pos_y plus sy plus 6)
 
-    sp = (SPRT*)0x80198700; // St_face_sprt
-    sp2 = (SPRT*)0x80198A00; // St_face_sprt2
+    sp = (SPRT*)PSX_ADDR(0x80198700); // St_face_sprt
+    sp2 = (SPRT*)PSX_ADDR(0x80198A00); // St_face_sprt2
     j = 13;
     k = 10;
     ot = &G.Ot0[G.Cbuf_id][6];
@@ -1953,7 +1953,7 @@ VOID St_disp_face(VOID)
     y1 = St.Sub_pos_y + sy + 6;
     if (G.Cbuf_id != 0)
     {
-        sp = (SPRT*)0x80198714;
+        sp = (SPRT*)PSX_ADDR(0x80198714);
     }
     do
     {
@@ -2008,8 +2008,8 @@ VOID St_init_disp_message(VOID)
     register LONG i;  // sprite index, counted down over Message_char_tbl
     register LONG j;  // copy counter, counted down from 2
 
-    pf4 = (POLY_F4*)0x8019B200; // St_message_f4
-    sp = (SPRT*)0x8019B280; // St_message_sprt
+    pf4 = (POLY_F4*)PSX_ADDR(0x8019B200); // St_message_f4
+    sp = (SPRT*)PSX_ADDR(0x8019B280); // St_message_sprt
     pSt = &St;
     clut = GetClut(0, 0x1E4);
     i = 17;
@@ -2059,12 +2059,12 @@ VOID St_disp_message(VOID)
     x = St.Message_pos_x;
     y = St.Message_pos_y;
     ot = &G.Ot0[G.Cbuf_id][6];
-    pf4 = (POLY_F4*)0x8019B200; // St_message_f4
-    sp = (SPRT*)0x8019B280; // St_message_sprt
+    pf4 = (POLY_F4*)PSX_ADDR(0x8019B200); // St_message_f4
+    sp = (SPRT*)PSX_ADDR(0x8019B280); // St_message_sprt
     if (G.Cbuf_id != 0)
     {
-        pf4 = (POLY_F4*)0x8019B218;
-        sp = (SPRT*)0x8019B294;
+        pf4 = (POLY_F4*)PSX_ADDR(0x8019B218);
+        sp = (SPRT*)PSX_ADDR(0x8019B294);
     }
     j = 17;
     do
@@ -2097,8 +2097,8 @@ VOID St_init_disp_frame(ULONG type)
     register STATUS* status;  // local alias for global St status state
 
     status = &St;
-    pf4 = (POLY_F4*)0x80198C00; // St_frame_f4
-    sp = (SPRT*)0x80198C80; // St_frame_sprt
+    pf4 = (POLY_F4*)PSX_ADDR(0x80198C00); // St_frame_f4
+    sp = (SPRT*)PSX_ADDR(0x80198C80); // St_frame_sprt
     clut = GetClut(0, 0x1E4);
     i = 6;
     if (type != 0)
@@ -2149,8 +2149,8 @@ VOID St_disp_frame(ULONG type)
     register ULONG y;  // frame origin y
     register ULONG h_add;  // backdrop height: 0x5A for the normal frame, 0x93 for the tall one
 
-    pf4 = (POLY_F4*)0x80198C00;
-    sp = (SPRT*)0x80198C80;
+    pf4 = (POLY_F4*)PSX_ADDR(0x80198C00);
+    sp = (SPRT*)PSX_ADDR(0x80198C80);
     i = 6;
     x = St.Frame_pos_x;
     y = St.Frame_pos_y;
@@ -2202,7 +2202,7 @@ VOID St_init_disp_menu0(VOID)
     register LONG i;  // sprite index, counted down over Menu0_char_tbl
     register LONG j;  // copy counter, counted down from 2
 
-    sp = (SPRT*)0x8019B800; // St_menu0_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019B800); // St_menu0_sprt
     pSt = &St;
     clut = GetClut(0, 0x1E4);
     i = 8;
@@ -2241,7 +2241,7 @@ VOID St_disp_menu0(VOID)
     x = St.Menu0_pos_x;
     y = St.Menu0_pos_y;
     ot = &G.Ot0[G.Cbuf_id][2];
-    sp = (SPRT*)0x8019B800; // St_menu0_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019B800); // St_menu0_sprt
     i = 8;
     if (G.Cbuf_id != 0)
     {
@@ -2308,7 +2308,7 @@ VOID St_init_disp_menu1(register ULONG ctype, register ULONG wtype)
     register ULONG j;  // copy counter, counted down from 2
     register ULONG code;  // SPRT code byte for the cursor loop
 
-    sp = (SPRT*)0x8019BA00; // St_menu1_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019BA00); // St_menu1_sprt
     clut = GetClut(0, 0x1E4);
     i = (wtype != 0) ? 9 : 8;
     if ((ctype & 1) != 0)
@@ -2397,7 +2397,7 @@ VOID St_disp_menu1(register ULONG wtype)
     y = St.Menu1_pos_y;
     cursol = St.Mcursol1;
     ot = &G.Ot0[G.Cbuf_id][6];
-    sp = (SPRT*)0x8019BA00; // St_menu1_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019BA00); // St_menu1_sprt
     if (wtype != 0)
     {
         Menu1_pos_tbl[0][1] = 0x4D;
@@ -2453,7 +2453,7 @@ VOID St_init_disp_itemlist(VOID)
     register ULONG j;  // copy counter, counted down from 2
 
     pSt = &St;
-    sp = (SPRT*)0x8019AC00; // St_itemlist_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019AC00); // St_itemlist_sprt
     clut = GetClut(0, 0x1E4);
     i = 7;
     if (G.Player.Id >= 0xE)
@@ -2496,7 +2496,7 @@ VOID St_disp_itemlist(VOID)
     register LONG y;  // item list origin y
     register ULONG max_num;  // inventory slot count, sets the panel height
 
-    sp = (SPRT*)0x8019AC00; // St_itemlist_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019AC00); // St_itemlist_sprt
     ot = &G.Ot0[G.Cbuf_id][5];
     x = St.Itemlist_pos_x;
     y = St.Itemlist_pos_y;
@@ -2566,7 +2566,7 @@ VOID St_init_disp_equip(VOID)
     register LONG i;  // sprite index, counted down over Equip_char_tbl
     register LONG j;  // copy counter, counted down from 2
 
-    sp = (SPRT*)0x8019A600; // St_equip_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019A600); // St_equip_sprt
     clut = GetClut(0, 0x1E4);
     i = 7;
     do
@@ -2605,7 +2605,7 @@ VOID St_disp_equip(VOID)
     __complex__ unsigned long type_field;  // holds the St_type address, then its byte, consumed out of order
     __complex__ unsigned short clut_value;  // holds the clut result
 
-    sp = (SPRT*)0x8019A600; // St_equip_sprt pool
+    sp = (SPRT*)PSX_ADDR(0x8019A600); // St_equip_sprt pool
     i = 7;
     __real__ input_values = G.Cbuf_id;
     pOt = &G.Ot0[__real__ input_values][4];
@@ -2688,7 +2688,7 @@ VOID St_init_disp_wall(VOID)
     register ULONG i;  // sprite count remaining, counted down
 
     clut = GetClut(0, 0x1E5); // kept zero-extended in one register through the loop
-    sp = (SPRT*)0x80199200; // St_prim_d pool
+    sp = (SPRT*)PSX_ADDR(0x80199200); // St_prim_d pool
     i = 0x46;
     do
     {
@@ -2713,7 +2713,7 @@ VOID St_disp_wall(VOID)
     register ULONG i;  // tile row
     register ULONG j;  // tile column
 
-    sp = (SPRT*)0x80199200; // St_prim_d
+    sp = (SPRT*)PSX_ADDR(0x80199200); // St_prim_d
     ot = &G.Ot0[G.Cbuf_id][7];
     i = 5;
 
@@ -2746,8 +2746,8 @@ VOID St_init_disp_ECG(VOID)
     register ULONG j;  // copy counter, counted down from 2
     register STATUS* pSt;  // local alias for global St status state
 
-    sp = (SPRT*)0x80198100;
-    lf = (LINE_F2*)0x80198180;
+    sp = (SPRT*)PSX_ADDR(0x80198100);
+    lf = (LINE_F2*)PSX_ADDR(0x80198180);
     pSt = &St;
     clut = GetClut(0, 0x1E4);
 
@@ -2805,16 +2805,16 @@ VOID St_disp_ECG(register ULONG type)
     register ECG_POINT* pTbl;  // waveform table for this condition type
     SHORT y;  // y of the current trace segment
 
-    sp = (SPRT*)0x80198100;
-    lf = (LINE_F2*)0x80198180;
+    sp = (SPRT*)PSX_ADDR(0x80198100);
+    lf = (LINE_F2*)PSX_ADDR(0x80198180);
     pTbl = Ecg_line_tbl[type];
     pSt = &St;
     ot = &G.Ot0[G.Cbuf_id][2];
     i = 32;
     if (G.Cbuf_id != 0)
     {
-        lf = (LINE_F2*)0x80198190;
-        sp = (SPRT*)0x80198114;
+        lf = (LINE_F2*)PSX_ADDR(0x80198190);
+        sp = (SPRT*)PSX_ADDR(0x80198114);
     }
     St.Ecg_x = (St.Ecg_x + 1) & 0x7F;
     switch (St.Recover_type)
@@ -2970,9 +2970,9 @@ VOID St_init_disp_itp(register ULONG type)
     register UCHAR clen;
     register UCHAR ccode;
 
-    pft4 = (POLY_FT4*)0x8019C000; // St_pool_c000->ft4
+    pft4 = (POLY_FT4*)PSX_ADDR(0x8019C000); // St_pool_c000->ft4
     k = 2;
-    sp = (SPRT*)0x8019C200; // St_itp_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019C200); // St_itp_sprt
     j = 2;
     do
     {
@@ -2989,7 +2989,7 @@ VOID St_init_disp_itp(register ULONG type)
         sp->clut = GetClut(0, 0x1E8);
         sp++;
     } while (j != 0);
-    sp = (SPRT*)0x8019C228; // St_itemget_sprt
+    sp = (SPRT*)PSX_ADDR(0x8019C228); // St_itemget_sprt
     if (type != 0)
     {
         do
@@ -3052,15 +3052,15 @@ VOID St_disp_itp(register ULONG type)
     register ULONG y;  // polygon origin y: frame origin plus f_y
 
     pOt = &G.Ot0[G.Cbuf_id][3];
-    sp = (SPRT*)0x8019C200; // St_itp_sprt
-    pft4 = (POLY_FT4*)0x8019C000; // St_pool_c000 ft4
+    sp = (SPRT*)PSX_ADDR(0x8019C200); // St_itp_sprt
+    pft4 = (POLY_FT4*)PSX_ADDR(0x8019C000); // St_pool_c000 ft4
     // Frame_pos_x and Frame_pos_y are read as St members: reading Frame_pos_y through a pointer alias builds its address separately and changes the bytes
     x = St.Frame_pos_x + f_x;
     y = St.Frame_pos_y + f_y;
 
     if (G.Cbuf_id)
     {
-        sp = (SPRT*)0x8019C214; // second St_itp_sprt entry
+        sp = (SPRT*)PSX_ADDR(0x8019C214); // second St_itp_sprt entry
     }
     if (type)
     {
@@ -3096,7 +3096,7 @@ VOID St_init_disp_filesel(VOID)
     register USHORT clut;  // CLUT of the arrow sprites
 
     // sprite pool at fixed address 0x8019C000, formed as a constant (lui/ori)
-    sp = (SPRT*)0x8019C000;
+    sp = (SPRT*)PSX_ADDR(0x8019C000);
     i = 2;
 
     do
@@ -3127,7 +3127,7 @@ VOID St_disp_filesel(VOID)
     register ULONG* ot;  // ordering table slot the arrow sprites are linked into
     register ULONG i;  // sprite index, counted down
 
-    sp = (SPRT*)0x8019C000; // sprite pool at fixed address 0x8019C000
+    sp = (SPRT*)PSX_ADDR(0x8019C000); // sprite pool at fixed address 0x8019C000
     ot = &G.Ot0[G.Cbuf_id][5];
     i = 2;
 
@@ -3165,7 +3165,7 @@ VOID St_init_disp_file(VOID)
     i = 2;
     j = G.SaveData.File_tag_bk[St.F_sel_book * 8 + St.F_sel_file];
     h = File_data[j].Back_h;
-    sp = (SPRT*)0x8019C100; // St_pool_c100
+    sp = (SPRT*)PSX_ADDR(0x8019C100); // St_pool_c100
     do
     {
         setSprt(sp);
@@ -3217,7 +3217,7 @@ VOID St_disp_file(VOID)
     register ULONG page_max;  // last page number of the selected file
     register ULONG file_no;  // file tag of the selected file
 
-    sp = (SPRT*)0x8019C100; // St_pool_c100
+    sp = (SPRT*)PSX_ADDR(0x8019C100); // St_pool_c100
     pOt = &G.Ot0[G.Cbuf_id][5];
     pSt = &St;
 

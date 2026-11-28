@@ -12,7 +12,12 @@
 #define TYPES_H
 
 // place a large RAM buffer in its own section; the address is set in Makefile.link (group bss,org(...))
+#if defined(PLATFORM_PS2)
+// PS2 port: no fixed-address link groups; buffers go in the normal data/bss sections
+#define RAM_SECTION(s)
+#else
 #define RAM_SECTION(s) __attribute__ ((section (s)))
+#endif
 
 #include "MEM_MAP.H"
 

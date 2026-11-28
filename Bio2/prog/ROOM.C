@@ -323,10 +323,10 @@ VOID Set_room(VOID)
     {
         pG->Dummy8[0] = (UCHAR)pG->SaveData.Stage_no;
         // Dummy8[0] is read back here (lbu masks to 0xFF) rather than re-masking Stage_no directly
-        Cd_read((ULONG)pG->Dummy8[0] + ST1_FONT_TIM, ((ULONG*)0x801BFA14), 1, (UCHAR*)"FONT TIM");
+        Cd_read((ULONG)pG->Dummy8[0] + ST1_FONT_TIM, ((ULONG*)PSX_ADDR(0x801BFA14)), 1, (UCHAR*)"FONT TIM");
         // Ctpage (low byte) and Cclut (high byte) are stored together as one halfword
         *(USHORT*)&G.Ctpage = 0x001D;
-        Mapping_tim(((ULONG*)0x801BFA14));
+        Mapping_tim(((ULONG*)PSX_ADDR(0x801BFA14)));
         Task_sleep(1);
         Pl_set_packet();
     }

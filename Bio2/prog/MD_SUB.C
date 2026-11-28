@@ -25,6 +25,13 @@
 #include "SUB.H"
 #include "def/DIV_CK.H"
 
+// a 24-bit packet link turned back into a pointer: KSEG0 on the PS1, a plain EE address on the PS2
+#if defined(PLATFORM_PS2)
+#define PSX_KSEG0_PTR(p) ((ULONG)(p) & 0x00FFFFFF)
+#else
+#define PSX_KSEG0_PTR(p) (((ULONG)(p) & 0x00FFFFFF) | 0x80000000)
+#endif
+
 // GTE commands issued as the real cop2 words with no nop padding (INLINE_C.H adds two nops before the command word)
 #define Gte_rtv0tr_cop2() __asm__ volatile ("cop2 0x0480012")
 #define Gte_avsz3_cop2()  __asm__ volatile ("cop2 0x158002D")
@@ -128,7 +135,7 @@ ULONG PresetObjectGT3_neo(register MODEL_WORK* pMw, register ULONG* G_packet, re
     {
         if (((ULONG)pPrim_ptr & 0xFF000000) == 0xFF000000)
         {
-            memcpy16((ULONG*)gt3, (ULONG*)(((ULONG)pPrim_ptr & 0x00FFFFFF) | 0x80000000), Poly_num * 0x50);
+            memcpy16((ULONG*)gt3, (ULONG*)PSX_KSEG0_PTR(pPrim_ptr), Poly_num * 0x50);
             return (ULONG)G_packet;
         }
         p[6] = ((ULONG)gt3 & 0x00FFFFFF) | 0xFF000000;
@@ -171,7 +178,7 @@ ULONG PresetObjectGT4_neo(register MODEL_WORK* pMw, register ULONG* G_packet, re
     {
         if (((ULONG)pPrim_ptr & 0xFF000000) == 0xFF000000)
         {
-            memcpy16((ULONG*)gt4, (ULONG*)(((ULONG)pPrim_ptr & 0x00FFFFFF) | 0x80000000), Poly_num * 0x68);
+            memcpy16((ULONG*)gt4, (ULONG*)PSX_KSEG0_PTR(pPrim_ptr), Poly_num * 0x68);
             return (ULONG)G_packet;
         }
         p[6] = ((ULONG)gt4 & 0x00FFFFFF) | 0xFF000000;

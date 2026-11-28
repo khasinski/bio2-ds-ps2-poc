@@ -350,9 +350,9 @@ VOID Init_main(VOID)
         SetTile(&Pause[i]);
         SetSemiTrans(&Pause[i], 1);
     }
-    Cd_read(TEX_TIM, (ULONG*)0x8011A000, 1, (UCHAR*)"TEX TIM");
+    Cd_read(TEX_TIM, (ULONG*)PSX_ADDR(0x8011A000), 1, (UCHAR*)"TEX TIM");
     *(USHORT*)&G.Ctpage = 28;
-    Mapping_tim((ULONG*)0x8011A000);
+    Mapping_tim((ULONG*)PSX_ADDR(0x8011A000));
     G.Dummy8[0] = 0;
     G.Sound_mode = 0;
     Snd_sys_stereo(0);
@@ -417,15 +417,23 @@ VOID Swap_Cbuff(VOID)
             register ULONG* pAdr; // scroll buffer holding the current frame's rows
             register ULONG* pAdr2; // scroll buffer holding the other rows (swapped by Scrl_flg bit 0)
 
+#if defined(PLATFORM_PS2)
+            // PS2 port: before the first room is loaded pRoom is NULL; the PS1 reads its pScrl
+            // field from low RAM (harmless garbage), the EE faults, so use the scroll buffer instead
+            ULONG* pScrl = pG->pRoom ? pG->pRoom->pScrl : (ULONG*)PSX_ADDR(0x80198000);
+#define pRoom_pScrl pScrl
+#else
+#define pRoom_pScrl pG->pRoom->pScrl
+#endif
             if (pG->Scrl_flg & 1)
             {
-                pAdr = pG->pRoom->pScrl;
-                pAdr2 = (ULONG*)0x80198000;
+                pAdr = pRoom_pScrl;
+                pAdr2 = (ULONG*)PSX_ADDR(0x80198000);
             }
             else
             {
-                pAdr = (ULONG*)0x80198000;
-                pAdr2 = pG->pRoom->pScrl;
+                pAdr = (ULONG*)PSX_ADDR(0x80198000);
+                pAdr2 = pRoom_pScrl;
             }
             if (pMain->Scrl_type)
             {
@@ -849,7 +857,7 @@ VOID Logo(VOID)
 {
     Main.Scrl_type = 1;
     Bg_set_mode(0, 0);
-    Cd_read(GWARNING_TIM, (ULONG*)0x80198000, 0, (UCHAR*)"Warning");
+    Cd_read(GWARNING_TIM, (ULONG*)PSX_ADDR(0x80198000), 0, (UCHAR*)"Warning");
     Fade_set(0x200, -0x400, 7, 0);
     while (Fade_status(0) == 0)
     {
