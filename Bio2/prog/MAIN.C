@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\MAIN.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "CONFIG.H"
 #include "ROOM.H"
 #include <LIBETC.H>
@@ -35,8 +35,8 @@
 #include "DIEDEMO.H"
 #include "DOOR.H"
 #include "SLD.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
 
 #define RDT_BSS_OFS (ROOM1000_RDT - ROOM100_BSS)
 

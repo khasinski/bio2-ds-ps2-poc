@@ -1,0 +1,8 @@
+# PS2 port build output (ps2/build.sh)
+/build/
+/disc/
+/ps2/tests/audio/disc.bin
+/ps2/tests/audio/*_irx.c
+/ps2/tests/audio/tone.elf
+/ps2/tests/audio/tone.log
+/ps2/tests/gpu/out/

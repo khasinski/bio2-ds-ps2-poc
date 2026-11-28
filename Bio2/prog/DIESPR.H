@@ -11,7 +11,7 @@
 #ifndef DIESPR_H
 #define DIESPR_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 struct tagDIESPR
 {

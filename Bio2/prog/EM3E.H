@@ -11,7 +11,7 @@
 #ifndef EM3E_H
 #define EM3E_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBETC.H>
 #include <LIBGPU.H>
 #include <LIBGS.H>

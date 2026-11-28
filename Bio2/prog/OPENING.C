@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\OPENING.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <LIBGPU.H>
 #include <LIBGS.H>
@@ -25,9 +25,9 @@
 #include "SUB.H"
 #include "DIEDEMO.H"
 #include "DOOR.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 // overlay data: ROM items take the OPENING.BIN bytes; runtime variables are zero-initialised
 VOID* Opening_draw_tbl[4] =

@@ -11,7 +11,7 @@
 #ifndef TITLE_H
 #define TITLE_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // the Title overlay's per-frame work state
 struct TITLE_WORK

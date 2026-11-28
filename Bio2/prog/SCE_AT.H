@@ -10,7 +10,7 @@
 #ifndef SCE_AT_H
 #define SCE_AT_H
 #include <LIBGPU.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "SCE1.H"
 
 struct tagBOX

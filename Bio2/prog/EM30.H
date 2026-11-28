@@ -10,14 +10,14 @@
 #ifndef EM30_H
 #define EM30_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "EM_SUB.H"
 #include "PLAYER.H"
 #include "ROOM.H"
 #include "OMA.H"
 #include "SCA.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 // EM_SUB.H declares Rnd returning UCHAR; this overlay calls it unmasked
 #define Rnd()    (((INT (*)())Rnd)())

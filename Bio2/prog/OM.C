@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\OM.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <LIBCD.H>
 #include <LIBGPU.H>
@@ -26,7 +26,7 @@
 #include "SCA.H"
 #include "ST_SUB00.H"
 #include "SUB.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 CC_WORK Cc_work;                  // colour/texture-change animation state for all parts
 

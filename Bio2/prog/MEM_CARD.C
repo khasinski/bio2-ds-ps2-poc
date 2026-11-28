@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\MEM_CARD.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <KERNEL.H>
 #include <LIBCD.H>
 #include <LIBETC.H>
@@ -24,7 +24,7 @@
 #include "SLD.H"
 #include "MEM_CARD.H"
 #include "CD.H"
-#include "DEF\CONTROLLER.H"
+#include "def/CONTROLLER.H"
 #include "ESP_R.H"
 #include "MAIN.H"
 #include "MOJIDISP.H"
@@ -37,8 +37,8 @@
 #include "TITLE.H"
 #include "DOOR.H"
 #include "GAME.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
 
 // Mess_text through Mcard are declared inline here, rather than grouped as a separate
 // data block, to keep the emission order of this overlay's .rdata/.bss.

@@ -14,7 +14,7 @@
     Em228, Pldamege_Em128 vs 228, Pldie_Em128 vs 228), selected by OVL_2B.
  */
 #include "EM28.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 // Em28 work variables kept in the enemy's generic Free[] area
 #define EF ((EM28_FREE*)ENEMY_FREE(pEm))

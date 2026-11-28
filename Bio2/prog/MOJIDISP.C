@@ -8,13 +8,13 @@
  *  D:\Bio2\prog\MOJIDISP.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBGPU.H>
 #include <LIBGTE.H>
 #include <STRINGS.H>
 #include "GAME.H"
 #include "CONFIG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/CONTROLLER.H"
 #include "ROOM.H"
 #include "ST_SUB02.H"
 #include "MOJIDISP.H"
@@ -23,7 +23,7 @@
 #include "MEM_CARD.H"
 #include "SND.H"
 #include "SUB.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 const UCHAR s_Moji_next_mark_80010a1c[8] =
 {

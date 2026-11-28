@@ -9,7 +9,7 @@
  */
 
 #include "EM20.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 extern GLOBAL G;              // global game state
 extern MATRIX GsIDMATRIX;     // identity matrix used by the ESP calls

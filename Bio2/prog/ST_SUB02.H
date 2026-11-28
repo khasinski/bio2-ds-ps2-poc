@@ -11,7 +11,7 @@
 #ifndef ST_SUB02_H
 #define ST_SUB02_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "GAME.H"
 
 // jump table (St_main02), move_tbl (St_get_item) and add (St_get_file) are function-local statics in

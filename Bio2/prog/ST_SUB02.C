@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\ST_SUB02.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <LIBGPU.H>
 #include <LIBGTE.H>
@@ -26,8 +26,8 @@
 #include "ST_SUB04.H"
 #include "SUB.H"
 #include "DOOR.H"
-#include "DEF\FILECODE.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FILECODE.H"
+#include "def/CONTROLLER.H"
 
 // the file-select header uses St_pool_c100 (BUFFERS.C), the same buffer that St_init_disp_file fills
 

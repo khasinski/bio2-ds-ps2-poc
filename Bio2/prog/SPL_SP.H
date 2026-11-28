@@ -11,7 +11,7 @@
 #ifndef SPL_SP_H
 #define SPL_SP_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 extern const UCHAR Spl_sp40_kuchi3_rom[33];    // Spl_sp40_00's mouth (kuchi) poly-id table: count + 32 ids
 extern const UCHAR Spl_sp40_kuchi4_rom[12];    // Spl_sp40_00's mouth (kuchi) poly-id table: count + 11 ids

@@ -11,7 +11,7 @@
 #ifndef MOJIDISP_H
 #define MOJIDISP_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "DOOR.H"
 
 struct tagBRANCH_TBL

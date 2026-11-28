@@ -10,7 +10,7 @@
 #ifndef STAGE6_H
 #define STAGE6_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "SUB.H"
 
 #if defined(_MSC_VER)

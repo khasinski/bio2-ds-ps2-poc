@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\PC_SYS.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBGPU.H>
 #include <LIBGTE.H>
 #include "CD.H"
@@ -21,8 +21,8 @@
 #include "SND.H"
 #include "SUB.H"
 #include "DOOR.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 const UCHAR s_Pc_sys_msg_80010ba4[8] =
 {

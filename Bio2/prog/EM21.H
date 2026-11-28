@@ -11,7 +11,7 @@
 #ifndef EM21_H
 #define EM21_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "PLAYER.H"
 #include "ROOM.H"

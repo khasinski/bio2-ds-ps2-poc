@@ -13,7 +13,7 @@
 
 #include <LIBGPU.H>
 #include <LIBGTE.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 struct tagMODEL
 {

@@ -11,7 +11,7 @@
 #ifndef SABUN_H
 #define SABUN_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // one morph vertex: org_* is the base vertex and sa_* is its morph delta
 // (the "sabun" difference applied to the model each frame)

@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\ROOT_CK.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "ROOM.H"
 #include <LIBGS.H>
 #include <LIBGTE.H>
@@ -17,7 +17,7 @@
 #include "EM_SUB.H"
 #include "SCA.H"
 #include "ESP_R.H"
-#include "DEF\DIV_CK.H"
+#include "def/DIV_CK.H"
 
 /*
     room block layout per area (6 SHORTs): [0] area count (first SHORT

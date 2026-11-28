@@ -11,7 +11,7 @@
 #ifndef SUB_H
 #define SUB_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // types migrated from DATA.H
 

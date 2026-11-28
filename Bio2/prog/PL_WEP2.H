@@ -11,7 +11,7 @@
 #ifndef PL_WEP2_H
 #define PL_WEP2_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "PLAYER.H"
 #include "PL_WEP.H"
 

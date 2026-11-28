@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\DIESPR.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <INLINE_C.H>
 #include <LIBCD.H>
 #include <LIBGPU.H>
@@ -24,9 +24,9 @@
 #include "ST_SUB00.H"
 #include "SUB.H"
 #include "MAIN.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
-#include "DEF\DIV_CK.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
+#include "def/DIV_CK.H"
 
 RCUT Camera = { 0, 0x683C, { 240, 1008, 88 }, { 240, -792, 88 }, 0 }; // Die_spr_move passes View_p/View_r to Set_view
 

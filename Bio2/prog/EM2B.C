@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\EM2B.C
  */
 #include "EM2B.H"
-#include "DEF\CONTROLLER.H"
+#include "def/CONTROLLER.H"
 
 // dispatch tables (defined further below)
 static CODE_PTR Em2b_routine_0[4];

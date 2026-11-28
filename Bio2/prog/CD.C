@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\CD.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include <LIBAPI.H>
 #include <LIBCD.H>
@@ -24,8 +24,8 @@
 #include "SUB.H"
 #include "DOOR.H"
 #include "GAME.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
 
 // XA file code list
 const SHORT Xa_no[10] =
@@ -42,7 +42,7 @@ const SHORT Xa_no[10] =
     0               // 9 //
 };
 
-#include "DEF\FILE_LOC.H"   // position of this include fixes the data order within the object
+#include "def/FILE_LOC.H"   // position of this include fixes the data order within the object
 
 // XA file 00 sector table: stage row, then start/end sector
 #ifdef DISC2
@@ -91,7 +91,7 @@ USHORT Xa_sector00[16][3] =
 
 ULONG Unknown_cd_00 = 0x1D5;    // unused
 
-#include "DEF\SERIAL.H"     // position of this include fixes the data order within the object
+#include "def/SERIAL.H"     // position of this include fixes the data order within the object
 
 ULONG Unknown_cd_01 = 0;    // unused
 ULONG Unknown_cd_02 = 0;    // unused

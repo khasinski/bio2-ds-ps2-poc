@@ -11,7 +11,7 @@
 #ifndef PAD_H
 #define PAD_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // 10-byte vibration request record (queue stride 10, 32 slots + end sentinel)
 typedef struct VIB_REQ

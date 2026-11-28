@@ -12,7 +12,7 @@
 #define OMA_H
 
 #include <LIBGTE.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "JOINT.H"
 #include "SCA.H"
 

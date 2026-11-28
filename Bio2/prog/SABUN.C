@@ -8,11 +8,11 @@
  *  D:\Bio2\prog\SABUN.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <INLINE_C.H>
 #include <LIBGS.H>
 #include <LIBGTE.H>
-#include "DEF\GTE_OPS.H"
+#include "def/GTE_OPS.H"
 #include "SABUN.H"
 #include "EM_SUB.H"
 #include "JOINT.H"

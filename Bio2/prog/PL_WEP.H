@@ -9,7 +9,7 @@
  */
 #ifndef PL_WEP_H
 #define PL_WEP_H
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "PLAYER.H"
 #include "MAIN.H"
 #include "PL_WEP2.H"

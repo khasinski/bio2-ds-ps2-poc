@@ -10,7 +10,7 @@
 #ifndef EM27_H
 #define EM27_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 #ifdef OVL_2A
 #define EM_MAIN         Em227
@@ -22,7 +22,7 @@
 #define PLDIE_EM        Pldie_Em127
 #endif
 
-#include "DEF\KR_PROTO.H"
+#include "def/KR_PROTO.H"
 
 extern VOID Pad_vib_set0();        // Dual Shock vibration: pattern + start frame
 extern VOID Pad_vib_set1();        // Dual Shock vibration: pattern + strength + start frame

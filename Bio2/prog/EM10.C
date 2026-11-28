@@ -10,8 +10,8 @@
 
 #define EM10_C    // EM10_S0.C is included below: one object, two source files
 #include "EM10.H"
-#include "DEF\FLAG.H"
-#include "DEF\TYPES.H"
+#include "def/FLAG.H"
+#include "def/TYPES.H"
 #include <LIBGTE.H>
 #include <LIBGPU.H>
 #include <LIBGS.H>

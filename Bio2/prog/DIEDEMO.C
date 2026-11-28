@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\DIEDEMO.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MONITOR.H"
 #include "CD.H"
 #include "ROOM.H"
@@ -26,7 +26,7 @@
 #include "SCE1.H"
 #include "SND.H"
 #include "SUB.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 // wait count table, indexed by the Critical_id index found by Die_move_fade_out
 // (0..14), or 15 for the enemy '4' case with Type bit 0 clear

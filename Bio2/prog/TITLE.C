@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\TITLE.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "GAME.H"
 #include "MAIN.H"
 #include "CONFIG.H"
@@ -35,10 +35,10 @@
 #include "DOOR.H"
 #include "PL_WEP.H"
 #include "SCE2.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
 #include "SPL_TBL.H"
-#include "DEF\CONTROLLER.H"
+#include "def/CONTROLLER.H"
 
 // memory card file header template ("SC", 3 icon frames, Shift-JIS title, CLUT, 3 icon bitmaps); no code of this overlay reads it
 ULONG Card_head[128] =

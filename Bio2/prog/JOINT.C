@@ -8,8 +8,8 @@
  *  D:\Bio2\prog\JOINT.C
  */
 
-#include "DEF\TYPES.H"
-#include "DEF\GTE_OPS.H"
+#include "def/TYPES.H"
+#include "def/GTE_OPS.H"
 #include <ASM.H>
 #include <INLINE_C.H>
 #include <LIBGPU.H>
@@ -25,7 +25,7 @@
 #include "EM_SUB.H"
 #include "ESP.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
+#include "def/RND.H"
 #include "MAIN.H"
 #include "MD_SUB.H"
 #include "SCA.H"

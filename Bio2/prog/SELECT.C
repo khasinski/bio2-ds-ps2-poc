@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\SELECT.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "ROOM.H"
 #include <ASM.H>
 #include <LIBGPU.H>
@@ -30,8 +30,8 @@
 #include "SUB.H"
 #include "DIEDEMO.H"
 #include "DOOR.H"
-#include "DEF\FILECODE.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FILECODE.H"
+#include "def/CONTROLLER.H"
 
 SELECT_SPRT_DEF Select_sprt_def[12] =    // scenery sprite rectangles (Select_sprt_init)
 {

@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\ENDING.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <LIBCD.H>
 #include <LIBETC.H>
@@ -25,7 +25,7 @@
 #include "ENDING.H"
 #include "CD.H"
 #include "CONFIG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/CONTROLLER.H"
 #include "ESP_R.H"
 #include "MAIN.H"
 #include "MOJIDISP.H"
@@ -40,8 +40,8 @@
 #include "SUB.H"
 #include "DOOR.H"
 #include "GAME.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
 
 UCHAR Ending_inittbl_area_0[0x2D90];     // INIT_TBL.DAT load area
 POLY_FT4 Ending_ft4_l[2][200];           // flat-shaded quad primitive pool

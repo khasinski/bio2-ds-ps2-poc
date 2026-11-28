@@ -10,12 +10,12 @@
 #ifndef EM37_H
 #define EM37_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "PLAYER.H"
 #include "ROOM.H"
 #include "SPL.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 /* Bits of tagPARTS_W.Be_flg (JOINT.H) used by this overlay's parts work; JOINT.C's
  * generic ko_joint_trans2 reads these same bit values directly off be_flg, so the

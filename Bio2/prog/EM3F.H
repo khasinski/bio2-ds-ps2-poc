@@ -10,7 +10,7 @@
 #ifndef EM3F_H
 #define EM3F_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBETC.H>
 #include <LIBGPU.H>
 #include <LIBGS.H>

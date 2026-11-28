@@ -10,9 +10,9 @@
 #ifndef EM28_H
 #define EM28_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
-#include "DEF\KR_PROTO.H"
+#include "def/KR_PROTO.H"
 
 extern VOID Pad_vib_set0();      // sets a DualShock vibration pattern
 extern VOID Pad_vib_set1();      // sets a DualShock vibration pattern

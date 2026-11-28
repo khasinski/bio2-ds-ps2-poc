@@ -10,10 +10,10 @@
 #ifndef EM22_H
 #define EM22_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "EM_SUB.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 #define Rnd()       (((LONG (*)(VOID))Rnd)())    // EM_SUB.H declares Rnd returning UCHAR; this overlay calls it unmasked
 #define Cdir_ck     (*(INT (*)())Cdir_ck)         // EM_SUB.H declares Cdir_ck returning UCHAR; this overlay calls it unmasked

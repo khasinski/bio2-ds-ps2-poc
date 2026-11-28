@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\ST_SUB04.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <LIBCD.H>
 #include <LIBGPU.H>
@@ -26,7 +26,7 @@
 #include "ST_SUB02.H"
 #include "SUB.H"
 #include "MAIN.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 // status display primitive pools have no pointer variable in .data: each is addressed as a
 // constant. pool, fixed address and element type:

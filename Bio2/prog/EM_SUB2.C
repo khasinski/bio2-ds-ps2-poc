@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\EM_SUB2.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include <LIBGPU.H>
 #include <LIBGS.H>
@@ -18,7 +18,7 @@
 #include "JOINT.H"
 #include "SCA.H"
 #include "SUB.H"
-#include "DEF\DIV_CK.H"
+#include "def/DIV_CK.H"
 
 // forward unit vector used by the super-matrix turning helpers
 static const SVECTOR Super_front = { 0x7FFF, 0, 0, 0 };

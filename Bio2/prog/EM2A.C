@@ -8,8 +8,8 @@
  *  D:\Bio2\prog\EM2A.C
  */
 #include "EM2A.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 static USHORT Em23_life = 300;         // normal-difficulty life, Type bits 0x300 == 0
 static USHORT Em23_life_easy = 300;    // easy-difficulty life, Type bits 0x300 == 0

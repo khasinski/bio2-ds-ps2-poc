@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\SND.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 extern SCHAR Vab_id[];    // no size here: CCPSX then keeps Vab_id addresses in registers across neighbouring accesses
 #include <LIBCD.H>
 #include <LIBDS.H>
@@ -28,7 +28,7 @@ extern SHORT SsUtSetDetVVol(SHORT vc, SHORT detvoll, SHORT detvolr);
 #include "EM_SUB.H"
 #include "ESP.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
+#include "def/RND.H"
 #include "JOINT.H"
 #include "MAIN.H"
 #include "MD_SUB.H"
@@ -43,9 +43,9 @@ extern SHORT SsUtSetDetVVol(SHORT vc, SHORT detvoll, SHORT detvolr);
 #include "PL_WEP.H"
 #include "ROOM.H"
 #include "SCE2.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
-#include "DEF\DIV_CK.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
+#include "def/DIV_CK.H"
 
 // per-enemy-type SE CD file location table
 tagfpos EnemSE_floc[146] =

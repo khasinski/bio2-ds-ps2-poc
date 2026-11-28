@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\EM2F.C
  */
 #include "EM2F.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 extern GLOBAL G; // shared game state
 

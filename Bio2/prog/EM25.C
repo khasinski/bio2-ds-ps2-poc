@@ -16,7 +16,7 @@
 */
 #define EM25_C  // em25_s0.c is #included below: one object, two SLD source files
 #include "EM25.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 // ---- objects defined in other translation units ----
 extern GLOBAL G;

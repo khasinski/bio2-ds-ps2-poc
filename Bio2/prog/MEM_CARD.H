@@ -13,7 +13,7 @@
 
 #include <LIBGPU.H>
 #include <LIBSPU.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "STATUS.H"
 
 // Memory card message and area indices. No code uses these names yet.

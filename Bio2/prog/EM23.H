@@ -10,12 +10,12 @@
 #ifndef EM23_H
 #define EM23_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "EM_SUB.H"
 #include "PLAYER.H"
 #include "ROOM.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 #ifdef OVL_27
 #define Em123       Em223

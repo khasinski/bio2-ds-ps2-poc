@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\SCE_AT.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBCD.H>
 #include <LIBGPU.H>
 #include <LIBGS.H>
@@ -34,8 +34,8 @@
 #include "PLAYER.H"
 #include "PL_WEP.H"
 #include "SCE2.H"
-#include "DEF\FLAG.H"
-#include "DEF\SCENARIO.H"
+#include "def/FLAG.H"
+#include "def/SCENARIO.H"
 
 // AOT handler table, indexed by SCE_AOT.Id
 SCE_AT_FUNC Sce_at_jump_tbl[15] =

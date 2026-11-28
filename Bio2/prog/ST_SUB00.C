@@ -8,14 +8,14 @@
  *  D:\Bio2\prog\ST_SUB00.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <LIBGPU.H>
 #include <LIBGTE.H>
 #include <LIBSPU.H>
 #include "ST_SUB00.H"
 #include "CD.H"
-#include "DEF\CONTROLLER.H"
+#include "def/CONTROLLER.H"
 #include "EM_SUB.H"
 #include "ESP_R.H"
 #include "GAME.H"
@@ -29,8 +29,8 @@
 #include "SUB.H"
 #include "DOOR.H"
 #include "ST_SUB02.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
 
 // St_tmd_a (0x64C bytes) and St_tmd_b (0x8C bytes) are fixed RAM, not .bss objects: St_menu0_file copies
 // into them and maps them through their literal addresses; St_sprt_b, the map sprite pool, is likewise

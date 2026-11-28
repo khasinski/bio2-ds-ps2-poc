@@ -17,7 +17,7 @@
 */
 #ifndef EM25_C  // standalone build
 #include "EM25.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 extern GLOBAL G;    // global game state
 extern MATRIX GsIDMATRIX;    // identity matrix

@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\PL_WEP2.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "CD.H"
 #include "MAIN.H"
 #include <LIBCD.H>
@@ -18,7 +18,7 @@
 #include "EM_SUB.H"
 #include "ESP.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
+#include "def/RND.H"
 #include "JOINT.H"
 #include "MD_SUB.H"
 #include "PAD.H"
@@ -31,9 +31,9 @@
 #include "GAME.H"
 #include "SCE2.H"
 #include "SUB.H"
-#include "DEF\FLAG.H"
-#include "DEF\DIV_CK.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FLAG.H"
+#include "def/DIV_CK.H"
+#include "def/CONTROLLER.H"
 
 VOID pl_mv05(ENEMY_WORK* pEm, ULONG Kan, ULONG Seq)
 {

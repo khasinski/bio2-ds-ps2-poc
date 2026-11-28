@@ -10,7 +10,7 @@
 #ifndef SPL_SCE_H
 #define SPL_SCE_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 /*
     runs a sub-player (Spl) enemy's scenario step: sets up Type/root-check state for low Ids, dispatches to

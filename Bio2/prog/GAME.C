@@ -8,9 +8,9 @@
  *  D:\Bio2\prog\GAME.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "CONFIG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/CONTROLLER.H"
 #include <LIBGPU.H>
 #include <LIBGS.H>
 #include <LIBGTE.H>
@@ -42,7 +42,7 @@
 #include "SUB.H"
 #include "TRANS.H"
 #include "TITLE.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 // Value passed as the last Print14 word of the running countdown display, indexed by the colour step.
 static SCHAR Timer_col_tbl[9] =

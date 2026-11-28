@@ -12,7 +12,7 @@
 #define MOVIE_H
 
 #include <LIBGTE.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // unused struct; no field is referenced anywhere in the tree
 struct tagV_STR

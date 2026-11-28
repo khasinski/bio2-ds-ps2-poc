@@ -8,9 +8,9 @@
  *  D:\Bio2\prog\SCA.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "ROOM.H"
-#include "DEF\DIV_CK.H"
+#include "def/DIV_CK.H"
 #include <ASM.H>
 #include <ABS.H>
 #include <LIBCD.H>
@@ -23,7 +23,7 @@
 #include "OM.H"
 #include "OMA.H"
 #include "SUB.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 #include "SPL_TBL.H"
 
 // Height of one floor level in world units.

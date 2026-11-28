@@ -8,14 +8,14 @@
  *  D:\Bio2\prog\ST_SUB01.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "ST_SUB02.H"
 #include <ASM.H>
 #include <LIBGPU.H>
 #include <LIBGTE.H>
 #include "ST_SUB01.H"
 #include "CD.H"
-#include "DEF\CONTROLLER.H"
+#include "def/CONTROLLER.H"
 #include "GAME.H"
 #include "MAIN.H"
 #include "MOJIDISP.H"
@@ -25,7 +25,7 @@
 #include "ST_SUB00.H"
 #include "ST_SUB04.H"
 #include "DOOR.H"
-#include "DEF\FILECODE.H"
+#include "def/FILECODE.H"
 
 // St_prim_a, St_prim_b, St_prim_c and St_prim_d are fixed-RAM screen buffers, addressed below by cast
 

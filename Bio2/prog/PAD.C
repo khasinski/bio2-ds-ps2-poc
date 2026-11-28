@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\PAD.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBGPU.H>
 #include <LIBPAD.H>
 #include <MALLOC.H>
@@ -20,8 +20,8 @@
 #include "PLAYER.H"
 #include "PL_WEP.H"
 #include "SCE2.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 // PAD's whole .bss block (object statics come before the commons), so it is a file static
 static UCHAR Pad_type_old;   // Pad_device_now from the previous frame, detects a pad-mode change

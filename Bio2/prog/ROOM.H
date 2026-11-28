@@ -12,7 +12,7 @@
 #define ROOM_H
 
 #include <LIBGPU.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "MD_SUB.H"
 #include "SCE0.H"

@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\STAGE3.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 
 #include "STAGE3.H"

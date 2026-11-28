@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\CONFIG.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "ROOM.H"
 #include <ASM.H>
 #include <LIBCD.H>
@@ -32,9 +32,9 @@
 #include "PLAYER.H"
 #include "PL_WEP.H"
 #include "SCE2.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 #define CNF_SE(id) Snd_se_stad((id), (VECTOR*)0)
 

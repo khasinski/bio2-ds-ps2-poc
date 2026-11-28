@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\PC_EVENT.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBGTE.H>
 #include "MAIN.H"
 #include "CONFIG.H"
@@ -25,8 +25,8 @@
 #include "SUB.H"
 #include "DOOR.H"
 #include "GAME.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 // Computer200 message strings
 const UCHAR s_Computer200_header_msg[52] = "DOOR LOCK SERVICE]------------------------------\0\0\0";

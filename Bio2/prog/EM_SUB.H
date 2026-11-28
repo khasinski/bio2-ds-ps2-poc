@@ -13,7 +13,7 @@
 
 #include <LIBGPU.H>
 #include <LIBGTE.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "JOINT.H"
 #include "OMA.H"
 #include "PLAYER.H"

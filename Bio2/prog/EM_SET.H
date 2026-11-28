@@ -12,7 +12,7 @@
 #define EM_SET_H
 
 #include <LIBGPU.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "DOOR.H"
 
 // Enemy placement table entry used when setting up a room's enemies.

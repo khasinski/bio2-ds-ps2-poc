@@ -10,10 +10,10 @@
 #ifndef EM33_H
 #define EM33_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "ROOM.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 #ifdef OVL_35
 #define Em133           Em233

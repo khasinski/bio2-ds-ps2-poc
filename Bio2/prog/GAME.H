@@ -12,7 +12,7 @@
 #define GAME_H
 
 #include <LIBGPU.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MD_SUB.H"
 
 struct tagECG_POINT

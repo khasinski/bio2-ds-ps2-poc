@@ -12,7 +12,7 @@
 #define PC_SYS_H
 
 #include <LIBGPU.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 struct tagSP_WORK
 {

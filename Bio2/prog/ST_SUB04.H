@@ -11,7 +11,7 @@
 #ifndef ST_SUB04_H
 #define ST_SUB04_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "GAME.H"
 
 typedef union

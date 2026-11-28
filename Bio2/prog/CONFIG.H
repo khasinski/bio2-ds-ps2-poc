@@ -13,7 +13,7 @@
 
 #include <LIBGS.H>
 #include <LIBSND.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 struct tagMODE
 {

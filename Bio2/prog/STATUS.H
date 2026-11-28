@@ -9,7 +9,7 @@
  */
 #ifndef STATUS_H
 #define STATUS_H
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "GAME.H"
 #include "SUB.H"
 

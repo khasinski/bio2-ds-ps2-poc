@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\SPL_SCE.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "CD.H"
 #include "MAIN.H"
 #include <LIBGPU.H>
@@ -24,7 +24,7 @@
 #include "SPL.H"
 #include "SUB.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
+#include "def/RND.H"
 #include "SPL_AUTO.H"
 #include "SPL_TBL.H"
 

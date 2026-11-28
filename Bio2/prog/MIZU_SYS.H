@@ -11,7 +11,7 @@
 #ifndef MIZU_SYS_H
 #define MIZU_SYS_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 extern UCHAR Mizu_size_tbl[15][2];    // cells X, Z per water type
 extern UCHAR Mizu_tbl[15];            // row index into struct tbl

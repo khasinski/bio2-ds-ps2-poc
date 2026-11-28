@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\SPL.C
  */
 #include "SPL.H"
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include <LIBGPU.H>
 #include <LIBGTE.H>
@@ -24,7 +24,7 @@
 #include "SABUN.H"
 #include "PLAYER.H"
 #include "SUB.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 #include "SPL_TBL.H"
 
 // SPL's wound-sprite primitive buffer, drawn through by Spl_kizu00

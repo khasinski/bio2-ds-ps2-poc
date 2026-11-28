@@ -14,7 +14,7 @@
 #include <LIBDS.H>
 #include <LIBSPU.H>
 #include <LIBSND.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 struct fpos
 {

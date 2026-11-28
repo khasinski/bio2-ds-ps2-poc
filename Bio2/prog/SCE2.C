@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\SCE2.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <LIBCD.H>
 #include <LIBGPU.H>
@@ -27,7 +27,7 @@
 #include "EM_SET.H"
 #include "EM_SUB.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
+#include "def/RND.H"
 #include "JOINT.H"
 #include "LINE_SCR.H"
 #include "MAIN.H"
@@ -51,9 +51,9 @@
 #include "GAME.H"
 #include "PLAYER.H"
 #include "SPL_SCE.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
-#include "DEF\SCENARIO.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
+#include "def/SCENARIO.H"
 #include "SPL_TBL.H"
 
 /* --------------------------------------------------------------------------

@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\SCE1.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBGPU.H>
 #include <LIBGS.H>
 #include <LIBGTE.H>
@@ -17,7 +17,7 @@
 #include "DOOR.H"
 #include "EM_SUB.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
+#include "def/RND.H"
 #include "JOINT.H"
 #include "MAIN.H"
 #include "MD_SUB.H"
@@ -28,12 +28,12 @@
 #include "ROOM.H"
 #include "SCE0.H"
 #include "SCE_AT.H"
-#include "DEF\SCENARIO.H"
+#include "def/SCENARIO.H"
 #include "STATUS.H"
 #include "SUB.H"
 #include "GAME.H"
-#include "DEF\FLAG.H"
-#include "DEF\DIV_CK.H"
+#include "def/FLAG.H"
+#include "def/DIV_CK.H"
 #include "SPL_TBL.H"
 
 ULONG Break_point(SCE_TASK* pSce)

@@ -11,7 +11,7 @@
 #ifndef SCE1_H
 #define SCE1_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 struct tagSCE_AOT
 {

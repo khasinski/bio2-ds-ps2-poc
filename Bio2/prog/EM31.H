@@ -10,14 +10,14 @@
 #ifndef EM31_H
 #define EM31_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "EM_SUB.H"
 #include "PLAYER.H"
 #include "ROOM.H"
 #include "OMA.H"
 #include "SCA.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 /* Bits of tagEM31_FREE.Etc_flg (EM_SUB.H), this overlay's misc motion/state bitfield */
 #define EM31_ETC_SKIP_DM_ACCRUAL    (1UL << 0)  // suppresses Dm_cnt hit-flinch accrual in Em31_Damage; set while pod-teleporting (Em31_mv08) and at the death transition (Em31_mv0a), cleared when a grab attack (mv02/mv04/mv06/mv0b) lands on the player

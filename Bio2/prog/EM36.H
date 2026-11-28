@@ -10,10 +10,10 @@
 #ifndef EM36_H
 #define EM36_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "SPL.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 // EM36_FREE.Etc_flg bits (struct declared in EM_SUB.H)
 #define EM36_ETC_DM_TIMER       0x01    // Dm_timer0/Dm_cnt damage-reaction countdown is running

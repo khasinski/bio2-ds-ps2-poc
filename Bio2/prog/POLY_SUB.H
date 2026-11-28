@@ -14,7 +14,7 @@
 #include <ASM.H>
 #include <LIBGPU.H>
 #include <LIBGTE.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // Polygon effect work blocks: KI holds four corner vectors and two flat quads; KI2 adds three
 // matrices and two offsets for the two-quad variant, and KI2_LINE_F3 holds the line primitives

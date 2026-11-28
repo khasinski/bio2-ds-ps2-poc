@@ -10,7 +10,7 @@
 
 #ifndef SPL_TBL_H
 #define SPL_TBL_H
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // included by OMA.C, PLAYER.C, SCA.C, SCE1.C, SCE2.C, SPL.C, SPL_AUTO.C, SPL_SCE.C, SPL_SP.C, and TITLE.C,
 // after each file's other headers. The tables are static, so every including file gets its own copy at

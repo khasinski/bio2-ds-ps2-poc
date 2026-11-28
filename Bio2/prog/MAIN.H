@@ -14,7 +14,7 @@
 #include <LIBGPU.H>
 #include <LIBGS.H>
 #include <LIBGTE.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "EM_SUB.H"
 #include "JOINT.H"
 #include "MD_SUB.H"

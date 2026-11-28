@@ -10,7 +10,7 @@
 #ifndef EM3B_H
 #define EM3B_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "EM_SUB.H"
 #include "PLAYER.H"

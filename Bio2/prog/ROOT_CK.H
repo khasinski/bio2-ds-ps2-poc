@@ -11,7 +11,7 @@
 #ifndef ROOT_CK_H
 #define ROOT_CK_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 /*
     tests a route to Dest_area; returns 1 when the route reached the

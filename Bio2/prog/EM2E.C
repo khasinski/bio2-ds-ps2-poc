@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\EM2E.C
  */
 #include "EM2E.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 // this overlay's private work area in ENEMY_WORK.Free[]
 #define EF(p) ((EM2E_FREE*)((UCHAR*)(p)->Free + 4))

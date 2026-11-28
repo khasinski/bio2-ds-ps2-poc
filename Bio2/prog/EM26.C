@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\EM26.C
  */
 #include "EM26.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 #define EF ((EM26_FREE*)EM_FREE_AREA(pEm)) // this enemy's EM26_FREE work area
 

@@ -10,7 +10,7 @@
 #ifndef EM25_H
 #define EM25_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "EM_SUB.H"
 

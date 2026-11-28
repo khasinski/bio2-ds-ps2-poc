@@ -10,7 +10,7 @@
 #ifndef EM24_H
 #define EM24_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "ROOM.H"
 #include <LIBETC.H>
 #include <LIBGPU.H>
@@ -23,7 +23,7 @@
 #include "SCA.H"
 #include "SND.H"
 #include "SUB.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 typedef struct {
     UCHAR Wall_dir_new;       // wall direction set by Wall_turn_init/Wall_turn_end, XORed with 2

@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\SPL_AUTO.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "CD.H"
 #include "MAIN.H"
 #include "PL_WEP2.H"
@@ -27,9 +27,9 @@
 #include "SPL.H"
 #include "SUB.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
-#include "DEF\FLAG.H"
-#include "DEF\DIV_CK.H"
+#include "def/RND.H"
+#include "def/FLAG.H"
+#include "def/DIV_CK.H"
 #include "SPL_TBL.H"
 
 // Spl_pos_ck_timer is file-local state; every function prototype is declared in SPL_AUTO.H.

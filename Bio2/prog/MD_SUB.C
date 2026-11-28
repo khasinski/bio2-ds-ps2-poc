@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\MD_SUB.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "ROOM.H"
 #include "SLD.H"
 #include <ASM.H>
@@ -23,7 +23,7 @@
 #include "JOINT.H"
 #include "SCE1.H"
 #include "SUB.H"
-#include "DEF\DIV_CK.H"
+#include "def/DIV_CK.H"
 
 // GTE commands issued as the real cop2 words with no nop padding (INLINE_C.H adds two nops before the command word)
 #define Gte_rtv0tr_cop2() __asm__ volatile ("cop2 0x0480012")

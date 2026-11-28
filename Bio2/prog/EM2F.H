@@ -10,7 +10,7 @@
 #ifndef EM2F_H
 #define EM2F_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "SPL.H"
 

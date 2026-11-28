@@ -11,7 +11,7 @@
 #ifndef EM20_H
 #define EM20_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 #ifdef OVL_24
 #define EM_MAIN     Em220
@@ -21,7 +21,7 @@
 #define PLDIE_EM    Pldie_Em120
 #endif
 
-#include "DEF\KR_PROTO.H"
+#include "def/KR_PROTO.H"
 
 extern VOID Pad_vib_set0(LONG Time, LONG Attr);                               // PAD.H; starts a fixed-strength Dual Shock vibration
 extern VOID Pad_vib_set1(LONG Time, LONG Power, LONG Attr);                   // PAD.H; starts a variable-strength Dual Shock vibration

@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\ESP_R.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "CD.H"
 #include <ASM.H>
 #include <LIBGPU.H>
@@ -18,7 +18,7 @@
 #include <STRINGS.H>
 #include "GAME.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
+#include "def/RND.H"
 #include "DIEDEMO.H"
 #include "EM_SUB.H"
 #include "ESP.H"
@@ -35,7 +35,7 @@
 #include "PL_WEP.H"
 #include "SCE2.H"
 #include "SUB.H"
-#include "DEF\DIV_CK.H"
+#include "def/DIV_CK.H"
 
 // Esp_0e uses the Snd_se_dir_ck() result without the halfword sign
 // extension a short return type adds (the callee returns 0 to 0xFFF)

@@ -13,7 +13,7 @@
 
 #include <LIBGS.H>
 #include <LIBGTE.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // GTE commands issued as the real cop2 words with no nop padding (INLINE_C.H gte_rtps/gte_rtpt add two nops)
 #define Gte_rtps_cop2() __asm__ volatile ("cop2 0x0180001")

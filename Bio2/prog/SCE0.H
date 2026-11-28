@@ -9,7 +9,7 @@
  */
 #ifndef SCE0_H
 #define SCE0_H
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "EM_SUB.H"
 
 struct tagMODEL_LINK_INFO

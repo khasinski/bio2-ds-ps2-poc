@@ -10,7 +10,7 @@
 
 #ifndef SLD_H
 #define SLD_H
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 /*
     SLD decompressor. Unpacks compressed TIM data into Bg_tim_buf. Input is

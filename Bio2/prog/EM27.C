@@ -8,8 +8,8 @@
  *  D:\Bio2\prog\EM27.C
  */
 #include "EM27.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 #define EF  ((EM27_FREE*)ENEMY_FREE(pEm))     // this enemy's work variables, kept in its generic Free[] area
 #define S8(x)   (*(SCHAR*)&(x))             // reads Timer2/Timer3 as signed bytes

@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\RESULT.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "CONFIG.H"
 #include "SLD.H"
@@ -28,9 +28,9 @@
 #include "SUB.H"
 #include "DIEDEMO.H"
 #include "DOOR.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 // Result overlay work table (declared extern in RESULT.H)
 

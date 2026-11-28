@@ -11,7 +11,7 @@
 #ifndef OBA_H
 #define OBA_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 /*
     cylinder-vs-cylinder hit check between every AT box of pEm1 and pEm2;

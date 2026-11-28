@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\STAGE6.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "CONFIG.H"
 #include "ROOM.H"
@@ -25,9 +25,9 @@
 #include "SUB.H"
 #include "DOOR.H"
 #include "ESP_R.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 /* Message text: each line is a run of font codes ending at the 0xFE terminator (Stage6_update
    copies the line and stops at 0xFE); the 0x00 bytes inside a line are word breaks. The lines are

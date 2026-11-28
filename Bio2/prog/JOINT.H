@@ -12,7 +12,7 @@
 #define JOINT_H
 
 #include <LIBGTE.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // Animation table header at Kan.
 typedef struct tagKAN_HEAD

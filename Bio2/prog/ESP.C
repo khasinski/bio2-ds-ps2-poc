@@ -9,7 +9,7 @@
  */
 
 #include "ESP.H"
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <GTEMAC.H>
 #include <INLINE_C.H>
 #include <LIBCD.H>
@@ -26,7 +26,7 @@
 #include "SCE1.H"
 #include "SELECT.H"
 #include "SCE2.H"
-#include "DEF\FILECODE.H"
+#include "def/FILECODE.H"
 
 // per-routine-index dispatch table for the ESP routine fields
 VOID* Esp_tblj[96] =

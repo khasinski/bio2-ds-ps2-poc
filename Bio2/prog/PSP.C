@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\PSP.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "ROOM.H"
 #include <LIBGPU.H>
 #include <LIBGTE.H>

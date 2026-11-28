@@ -52,7 +52,7 @@ struct tagLOADTASK
 #define STORE_RA(dst) __asm__ volatile ("sw $31, 0(%0)" : : "r"(&(dst)) : "memory")
 #elif defined(_MSC_VER)
 VOID* _ReturnAddress(VOID);    // MSVC intrinsic, declared here so IntelliSense does not need the VC headers (host build only)
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 #define STORE_RA(dst) ((dst) = (ULONG*)_ReturnAddress())    // host build stand-in
 #else

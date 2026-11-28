@@ -12,7 +12,7 @@
 #define OM_H
 
 #include <LIBGPU.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "OMA.H"
 
 struct tagCC_PARTS_WORK

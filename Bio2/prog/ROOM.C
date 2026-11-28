@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\ROOM.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "GAME.H"
 #include <STRINGS.H>
 #include "ROOM.H"
@@ -30,8 +30,8 @@
 #include "DOOR.H"
 #include "GAME.H"
 #include "SCE1.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
 
 // RDT list index offset to the alternate block (Font_type != 0): every room's A-prefixed
 // alternate RDT file sits this many FILECODE.H slots after its normal one, e.g.

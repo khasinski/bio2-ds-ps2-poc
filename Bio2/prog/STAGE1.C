@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\STAGE1.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "STAGE1.H"
 #include "MONITOR.H"

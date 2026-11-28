@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\POLY_SUB.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include <ASM.H>
 #include <INLINE_C.H>

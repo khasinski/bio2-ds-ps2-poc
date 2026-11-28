@@ -10,7 +10,7 @@
 #ifndef SND_H
 #define SND_H
 #include <LIBGS.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "CD.H"
 #include "CONFIG.H"
 

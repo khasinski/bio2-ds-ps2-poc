@@ -14,9 +14,9 @@
 #define _FILECODE_H_
 
 #ifdef DISC2
-#include "DEF\CLAIRE\FILECODE.H"
+#include "def/CLAIRE/FILECODE.H"
 #else
-#include "DEF\LEON\FILECODE.H"
+#include "def/LEON/FILECODE.H"
 #endif
 
 #endif      // _FILECODE_H_

@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\OMA.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <LIBGS.H>
 #include <LIBGTE.H>
@@ -21,7 +21,7 @@
 #include "SCA.H"
 #include "SPL_AUTO.H"
 #include "SUB.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 #include "SPL_TBL.H"
 
 ULONG Oma_ck_oba(ENEMY_WORK* pEm, OBJ_MODEL_WORK* pOm, ULONG Flg)

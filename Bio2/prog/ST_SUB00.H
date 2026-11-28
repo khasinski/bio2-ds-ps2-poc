@@ -11,7 +11,7 @@
 #ifndef ST_SUB00_H
 #define ST_SUB00_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "CD.H"
 #include "GAME.H"
 

@@ -14,7 +14,7 @@
 #include <KERNEL.H>
 #include <LIBGPU.H>
 #include <LIBGTE.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MD_SUB.H"
 #include "MAIN.H"
 #include "EM_SUB.H"

@@ -9,7 +9,7 @@
  */
 #ifndef STAGE1_H
 #define STAGE1_H
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #if defined(_MSC_VER)
 #pragma pack(push, 1)
 #endif

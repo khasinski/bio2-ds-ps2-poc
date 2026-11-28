@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\SCE0.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <LIBETC.H>
 #include <LIBGPU.H>
@@ -23,7 +23,7 @@
 #include "EM_SUB.H"
 #include "ESP.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
+#include "def/RND.H"
 #include "JOINT.H"
 #include "MAIN.H"
 #include "MD_SUB.H"
@@ -36,8 +36,8 @@
 #include "SUB.H"
 #include "TITLE.H"
 #include "GAME.H"
-#include "DEF\FLAG.H"
-#include "DEF\SCENARIO.H"
+#include "def/FLAG.H"
+#include "def/SCENARIO.H"
 
 // enemy sound-effect pair table, read by Sce_se_set
 UCHAR em_se_tbl[200] =

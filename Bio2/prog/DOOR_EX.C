@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\DOOR_EX.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "ROOM.H"
 #include <ASM.H>
 #include <INLINE_C.H>
@@ -38,9 +38,9 @@
 #include "SUB.H"
 #include "CONFIG.H"
 #include "GAME.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
-#include "DEF\DIV_CK.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
+#include "def/DIV_CK.H"
 
 DOOR_EX_MESS Door_ex_mess =
 {

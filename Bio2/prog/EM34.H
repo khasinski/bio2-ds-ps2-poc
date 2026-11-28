@@ -10,11 +10,11 @@
 #ifndef EM34_H
 #define EM34_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include "EM_SUB.H"
 #include "SPL.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 // the generic Free[] area of the overlay ENEMY_WORK begins 4 bytes after the
 // shared ENEMY_WORK.Free (two halfwords precede it)

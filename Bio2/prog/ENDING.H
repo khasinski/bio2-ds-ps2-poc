@@ -14,7 +14,7 @@
 #pragma pack(push, 1)
 #endif
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // Sprite record of the ending sequence, packed to the ENDING.BIN layout.
 struct tagEND_SPR

@@ -11,7 +11,7 @@
 #ifndef ESP_R_H
 #define ESP_R_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 struct tagATTACK_WORK
 {

@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\PLAYER.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBGPU.H>
 #include <LIBGS.H>
 #include <LIBGTE.H>
@@ -17,7 +17,7 @@
 #include "EM_SUB.H"
 #include "ESP.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
+#include "def/RND.H"
 #include "JOINT.H"
 #include "MD_SUB.H"
 #include "OM.H"
@@ -36,9 +36,9 @@
 #include "SCE2.H"
 #include "SPL.H"
 #include "SPL_SCE.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
-#include "DEF\DIV_CK.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
+#include "def/DIV_CK.H"
 #include "SPL_TBL.H"
 
 const UCHAR s_PLD_80010ec8[4] = "PLD";    // Cd_read file name (.rdata)

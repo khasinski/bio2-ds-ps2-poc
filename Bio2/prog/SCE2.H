@@ -10,7 +10,7 @@
 
 #ifndef SCE2_H
 #define SCE2_H
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 /* --------------------------------------------------------------------------
  *  Globals owned by SCE2.C

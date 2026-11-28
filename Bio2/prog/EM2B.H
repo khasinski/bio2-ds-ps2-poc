@@ -10,7 +10,7 @@
 #ifndef EM2B_H
 #define EM2B_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "ROOM.H"
 #include <LIBETC.H>
 #include <LIBGPU.H>
@@ -23,7 +23,7 @@
 #include "SCA.H"
 #include "SND.H"
 #include "SUB.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 #define EF(p) ((EM2B_FREE*)((CHAR*)(p)->Free + 4))    // this overlay's private EM2B_FREE fields
 

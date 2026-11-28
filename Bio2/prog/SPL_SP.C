@@ -7,7 +7,7 @@
  *
  *  D:\Bio2\prog\SPL_SP.C
  */
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MAIN.H"
 #include <LIBGPU.H>
 #include <LIBGS.H>

@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\TRANS.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "CONFIG.H"
 #include "ROOM.H"
 #include <ASM.H>
@@ -22,8 +22,8 @@
 #include "MAIN.H"
 #include "MD_SUB.H"
 #include "ST_SUB00.H"
-#include "DEF\FLAG.H"
-#include "DEF\DIV_CK.H"
+#include "def/FLAG.H"
+#include "def/DIV_CK.H"
 
 
 TRANS Trans; // transform work buffer, 2 x 384 POLY_FT4 plus the keep pointer; all zero at file start

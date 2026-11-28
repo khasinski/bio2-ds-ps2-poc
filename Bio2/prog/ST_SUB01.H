@@ -11,7 +11,7 @@
 #ifndef ST_SUB01_H
 #define ST_SUB01_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 extern SHORT Move_x;   // item box shimmer offset
 extern USHORT sw;      // shimmer direction flag

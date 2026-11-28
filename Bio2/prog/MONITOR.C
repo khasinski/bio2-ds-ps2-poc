@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\MONITOR.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <KERNEL.H>
 #include <STRINGS.H>
@@ -16,7 +16,7 @@
 #include "CD.H"
 #include "DOOR.H"
 #include "MAIN.H"
-#include "DEF\FILECODE.H"
+#include "def/FILECODE.H"
 
 static const CHAR ExecuteStr[8] = "execute";    // Cd_read debug message string
 

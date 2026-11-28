@@ -11,7 +11,7 @@
 #ifndef EM_SUB2_H
 #define EM_SUB2_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 /*
     moves pPos toward pDest (XZ) by Spd; returns 1 once the destination

@@ -11,7 +11,7 @@
 #ifndef EM10_H
 #define EM10_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBETC.H>
 #include <LIBGPU.H>
 #include <LIBGS.H>

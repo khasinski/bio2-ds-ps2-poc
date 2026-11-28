@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\PL_WEP.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <LIBGPU.H>
 #include <LIBGS.H>
 #include <LIBGTE.H>
@@ -18,7 +18,7 @@
 #include "EM_SUB.H"
 #include "ESP.H"
 #include "ESP_R.H"
-#include "DEF\RND.H"
+#include "def/RND.H"
 #include "JOINT.H"
 #include "MD_SUB.H"
 #include "PAD.H"
@@ -31,9 +31,9 @@
 #include "SUB.H"
 #include "GAME.H"
 #include "SCE2.H"
-#include "DEF\FILECODE.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FILECODE.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 // Cd_read file name WEP DATA, padded to 16 bytes (used by Pl_weapon_ch)
 const CHAR s_WEP_DATA_80010fe4[16] = "WEP DATA\0\0\0\0\0\0\0";

@@ -11,7 +11,7 @@
 #ifndef PC_EVENT_H
 #define PC_EVENT_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 enum
 {

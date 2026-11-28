@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\SUB.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "MONITOR.H"
 #include "ROOM.H"
 #include "SLD.H"
@@ -22,8 +22,8 @@
 #include "MAIN.H"
 #include "MD_SUB.H"
 #include "SELECT.H"
-#include "DEF\FLAG.H"
-#include "DEF\DIV_CK.H"
+#include "def/FLAG.H"
+#include "def/DIV_CK.H"
 
 MEMORY_MANAGE Mem_man[8];           // free-work allocation table, filled by Get_work and searched by Free_work
 MEMORY_MANAGE* pCmem_man = Mem_man; // next free slot in Mem_man

@@ -10,7 +10,7 @@
 #ifndef SPL_AUTO_H
 #define SPL_AUTO_H
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // Packed routine word: Routine_0 = bits 0-7, Routine_1 = 8-15, Routine_2 = 16-23, Routine_3 = 24-31.
 #define SPL_SET_ROUTINE(p, v)   (*(ULONG*)&(p)->Routine_0 = (ULONG)(v))

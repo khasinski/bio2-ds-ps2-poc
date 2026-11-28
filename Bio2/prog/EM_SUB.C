@@ -8,9 +8,9 @@
  *  D:\Bio2\prog\EM_SUB.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "CD.H"
-#include "DEF\GTE_OPS.H"
+#include "def/GTE_OPS.H"
 #include "ROOM.H"
 #include <ASM.H>
 #include <INLINE_C.H>
@@ -27,7 +27,7 @@
 #include "JOINT.H"
 #include "LINE_SCR.H"
 #include "MAIN.H"
-#include "DEF\DIV_CK.H"
+#include "def/DIV_CK.H"
 #include "MD_SUB.H"
 #include "SCE1.H"
 #include "SND.H"
@@ -36,8 +36,8 @@
 #include "ESP_R.H"
 #include "PLAYER.H"
 #include "SPL.H"
-#include "DEF\FLAG.H"
-#include "DEF\CONTROLLER.H"
+#include "def/FLAG.H"
+#include "def/CONTROLLER.H"
 
 // Frame record at Bone_adr: null-position vector at +0x06 (vx at +0x06, vy at +0x08, vz at +0x0A)
 typedef struct tagKAN_BONE_REC

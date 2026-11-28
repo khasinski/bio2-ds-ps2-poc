@@ -12,7 +12,7 @@
 #define SCA_H
 
 #include <LIBGPU.H>
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 
 // Types migrated from DATA.H.
 

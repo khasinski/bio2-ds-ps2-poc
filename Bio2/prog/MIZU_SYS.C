@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\MIZU_SYS.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <INLINE_C.H>
 #include <LIBGPU.H>
 #include <LIBGS.H>

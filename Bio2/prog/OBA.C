@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\OBA.C
  */
 
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include <ASM.H>
 #include <LIBGPU.H>
 #include <LIBGS.H>
@@ -19,7 +19,7 @@
 #include "ESP_R.H"
 #include "OMA.H"
 #include "SCA.H"
-#include "DEF\DIV_CK.H"
+#include "def/DIV_CK.H"
 
 ULONG Oba_ck_hit(ENEMY_WORK* pEm1, ENEMY_WORK* pEm2)
 {

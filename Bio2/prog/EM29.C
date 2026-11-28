@@ -8,7 +8,7 @@
  *  D:\Bio2\prog\EM29.C
  */
 #include "EM29.H"
-#include "DEF\FLAG.H"
+#include "def/FLAG.H"
 
 #define EF  ((EM29_FREE*)&pEm->Free[1]) // Em29 work variables kept in the enemy's generic Free[] area
 

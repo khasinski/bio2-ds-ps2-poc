@@ -14,9 +14,9 @@
 #define _FILE_LOC_H_
 
 #ifdef DISC2
-#include "DEF\CLAIRE\FILE_LOC.H"
+#include "def/CLAIRE/FILE_LOC.H"
 #else
-#include "DEF\LEON\FILE_LOC.H"
+#include "def/LEON/FILE_LOC.H"
 #endif
 
 #endif      // _FILE_LOC_H_

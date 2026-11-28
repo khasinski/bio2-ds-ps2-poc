@@ -9,7 +9,7 @@
  */
 #ifndef SPL_H
 #define SPL_H
-#include "DEF\TYPES.H"
+#include "def/TYPES.H"
 #include "EM_SUB.H"
 
 struct tagSPL_FREE
